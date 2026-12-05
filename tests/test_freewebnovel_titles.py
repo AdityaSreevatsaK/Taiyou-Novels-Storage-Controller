@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile, ZIP_STORED
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 from taiyou_storage.core import DEFAULT_REPO
 from taiyou_storage.freewebnovel_titles import (
@@ -235,6 +235,21 @@ class SourceTitleTests(unittest.TestCase):
             target.writestr("book/CHAPTERS.JSON", b"[]")
         with self.assertRaisesRegex(TitleRepairError, "Duplicate"):
             opening_titles(corrupt.getvalue(), epub, URL)
+
+    def test_symlink_inside_original_zip_is_rejected(self):
+        original, epub = make_archive(["Chapter 1" + SUFFIX, "Chapter 2"])
+        with ZipFile(BytesIO(original)) as z:
+            payload = {entry.filename: z.read(entry) for entry in z.infolist()}
+        broken = BytesIO()
+        with ZipFile(broken, "w") as z:
+            for name, content in payload.items():
+                z.writestr(name, content)
+            shortcut = ZipInfo("book/source-symlink")
+            shortcut.create_system = 3
+            shortcut.external_attr = (0o120777 << 16)
+            z.writestr(shortcut, "private")
+        with self.assertRaisesRegex(TitleRepairError, "symbolic link"):
+            opening_titles(broken.getvalue(), epub, URL)
 
     def test_mismatched_epub_archive_and_chapter_hash_fail_closed(self):
         a, ep = make_archive(["Chapter 1" + SUFFIX, "Chapter 2"])
