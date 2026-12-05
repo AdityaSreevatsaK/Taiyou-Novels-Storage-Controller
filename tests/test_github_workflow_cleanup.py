@@ -8,7 +8,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 RETAINED = {
     "ci.yml", "hf-inspect.yml", "hf-private-backup.yml",
     "hf-private-reports.yml", "hf-cloud-import.yml", "hf-live-readiness.yml", "hf-restore-genres.yml",
-    "hf-upload-covers-artifact.yml", "release.yml",
+    "hf-upload-covers-artifact.yml", "hf-fix-freewebnovel-titles.yml", "release.yml",
 }
 RETIRED = {
     "hf-migrate-readable-folders.yml",
@@ -63,6 +63,18 @@ class GitHubWorkflowCleanupTests(unittest.TestCase):
         yml = (WORKFLOWS / "hf-upload-covers-artifact.yml").read_text(encoding="utf-8")
         self.assertIn("repository: RichardDaffern/Novel-Retriever", yml)
         self.assertNotIn("RichardDaffern/Novel_Library", yml)
+
+    def test_freewebnovel_title_repair_is_manual_and_backup_guarded(self):
+        yml = (WORKFLOWS / "hf-fix-freewebnovel-titles.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", yml)
+        self.assertIn("default: false", yml)
+        self.assertIn("HF_STORAGE_CONTROLLER_TOKEN", yml)
+        self.assertIn("HF_INSPECTION_READ_TOKEN", yml)
+        self.assertIn("--task freewebnovel-titles", yml)
+        self.assertIn("--apply", yml)
+        self.assertNotIn("actions/upload-artifact", yml)
+        self.assertNotIn("contents: write", yml)
+        self.assertNotIn("push:", yml)
 
     def test_offline_ci_does_not_access_private_hf(self):
         yml = (WORKFLOWS / "ci.yml").read_text(encoding="utf-8")
