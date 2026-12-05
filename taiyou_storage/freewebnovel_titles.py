@@ -95,6 +95,9 @@ def _archive_components(archive: bytes, epub: bytes, source_url: str):
         names = [item.filename.replace("\\", "/").casefold() for item in z.infolist()]
         if len(names) != len(set(names)):
             raise TitleRepairError("Duplicate or case-aliasing original ZIP members")
+        if any(((item.external_attr >> 16) & 0o170000) == 0o120000
+               for item in z.infolist()):
+            raise TitleRepairError("Original ZIP contains an unsafe symbolic link")
         source = _one(z, "source.epub")
         chapter_manifest = _one(z, "chapters.json")
         metadata_file = _one(z, "metadata.json")
@@ -140,6 +143,9 @@ def _epub_navigation(epub: bytes, chapter_count: int):
         names = [item.filename.replace("\\", "/").casefold() for item in z.infolist()]
         if len(names) != len(set(names)):
             raise TitleRepairError("Duplicate or case-aliasing EPUB members")
+        if any(((item.external_attr >> 16) & 0o170000) == 0o120000
+               for item in z.infolist()):
+            raise TitleRepairError("Original EPUB contains an unsafe symbolic link")
         if z.read("mimetype") != b"application/epub+zip":
             raise TitleRepairError("Unrecognised EPUB type")
         container = _xml(z.read("META-INF/container.xml"))
