@@ -240,7 +240,7 @@ class CloudRepairTests(unittest.TestCase):
     @patch("taiyou_storage.freewebnovel_titles._fetch")
     def test_preview_does_not_write_and_apply_backs_up_before_repair(self, fetch):
         hub, book, originals = self._hub()
-        fetch.side_effect = hub.read
+        fetch.side_effect = lambda api, repo, sha, token, path: hub.read(repo, sha, path)
         planned = run(api=hub, repo=DEFAULT_REPO, backup_repo=BACKUP_REPO,
                       token="fake", apply=False)
         self.assertEqual(planned["Novels triggered"], 1)
@@ -277,7 +277,7 @@ class CloudRepairTests(unittest.TestCase):
     @patch("taiyou_storage.freewebnovel_titles._fetch")
     def test_nonprivate_backup_rejects_without_source_write(self, fetch):
         hub, _, _ = self._hub()
-        fetch.side_effect = hub.read
+        fetch.side_effect = lambda api, repo, sha, token, path: hub.read(repo, sha, path)
         hub.private[BACKUP_REPO] = False
         with self.assertRaises(TitleRepairError):
             run(api=hub, repo=DEFAULT_REPO, backup_repo=BACKUP_REPO,
@@ -287,7 +287,7 @@ class CloudRepairTests(unittest.TestCase):
     @patch("taiyou_storage.freewebnovel_titles._fetch")
     def test_concurrent_source_update_after_backup_refuses_repair(self, fetch):
         hub, _, _ = self._hub()
-        fetch.side_effect = hub.read
+        fetch.side_effect = lambda api, repo, sha, token, path: hub.read(repo, sha, path)
         hub.advance_source_on_backup = True
         with self.assertRaisesRegex(TitleRepairError, "changed after backup"):
             run(api=hub, repo=DEFAULT_REPO, backup_repo=BACKUP_REPO,
@@ -297,7 +297,7 @@ class CloudRepairTests(unittest.TestCase):
     @patch("taiyou_storage.freewebnovel_titles._fetch")
     def test_blocked_candidate_prevents_all_writes(self, fetch):
         hub, book, _ = self._hub()
-        fetch.side_effect = hub.read
+        fetch.side_effect = lambda api, repo, sha, token, path: hub.read(repo, sha, path)
         sha = hub.head[DEFAULT_REPO]
         hub.data[DEFAULT_REPO][sha][book["epubPath"]] = b"not an epub"
         result = run(api=hub, repo=DEFAULT_REPO, backup_repo=BACKUP_REPO,
