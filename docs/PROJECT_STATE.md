@@ -5,22 +5,49 @@
 > **This is a dated snapshot, not a live status API.** It was inspected against remote `master` at `a40c01173df425aa94c445e7e221fd61f8e7fb34` on **21 November 2026**. Before every substantial task, agents MUST refresh the live repository, Git and issue state as described in [AGENTS.md](../AGENTS.md) and [AI_AGENT_PLAYBOOK.md](AI_AGENT_PLAYBOOK.md). Never assume this file is still current.
 
 
-## 6 December 2026: FreeWebNovel chapter title maintenance proposed
+## Verified FreeWebNovel chapter-title maintenance, 6 December 2026
 
-Current inspected Controller `master`:
-`b92e9b842dd9b65ac4adde889e2a75c018ba8e32`.
-No open PRs or issues at task start; latest master CI
-[#46451870522](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/46451870522)
-passed. The new manual title-maintenance workflow/implementation is
-**proposed pending PR CI, merge and private acceptance**. It scans
-first 3 FreeWebNovel title labels in the original ZIP and EPUB TOC,
-fully audits any triggered novel, and plans exact suffix removal in
-chapter manifest, TXT first line, EPUB NCX and XHTML chapter headings.
-`apply_changes=false` remains the default, with per-book private
-backup, full SHA-256 read-back and `parent_commit` guards on apply.
-No production books have been scanned or changed in this engineering
-branch. The root agent instructions' previously stale limitations for
-covers and publication statuses are corrected in this PR.
+[PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74)
+was merged as `185730ba6126d6d5c1c93a55af49b53100a07d28`.
+Its final feature-branch CI
+[#47557482990](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47557482990)
+passed all five jobs on Linux/Windows Python 3.11/3.12 and a
+dependency vulnerability audit. Post-merge `master` CI
+[#47557599980](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47557599980)
+also passed all five jobs. The patch updated the pinned `filelock`
+dependency from a newly flagged vulnerable version to `4.3.3`.
+
+**Implemented and code-tested, production execution not performed:**
+
+- An **on-demand** GitHub workflow
+  [`hf-fix-freewebnovel-titles.yml`](../.github/workflows/hf-fix-freewebnovel-titles.yml)
+  checks the first 3 chapter titles from stored FreeWebNovel ZIP and EPUB
+  title sources. A detected exact terminal ` | Free Web Novel` suffix
+  triggers a **whole-book** consistency audit.
+- Corrected title representations are the original ZIP's chapter manifest
+  and TXT first lines, EPUB NCX TOC and XHTML chapter headings.
+  Chapter bodies, immutable IDs, original book paths, cover assets and
+  reader-owned metadata are preserved. Per-chapter hashes and inspection
+  sidecar are updated, and existing source `metadata.size` is refreshed.
+- `apply_changes=false` is the default. A deliberately enabled apply
+  first independently backs up **each** original ZIP, EPUB, catalogue and
+  existing inspection evidence in a separate private backup dataset,
+  with per-file SHA-256 verification. Source writes use `parent_commit`
+  and abort on concurrent updates.
+- The feature rejects inconsistent/malformed original ZIP/EPUB archives,
+  duplicate members, symlinks, invalid chapter checksums and unsupported
+  producer layouts. Regression tests also cover XHTML-only contamination,
+  full-book late-chapter corrections, private backup failure, source
+  concurrency, idempotent replay and personal-state preservation.
+- Actions output remains count-only: no private novel titles, filenames,
+  IDs, chapter text, archives or credentials are published to public CI.
+
+**Not performed:** no GitHub workflow dispatch against the actual
+private production dataset, no production chapter-title preview,
+no production book repair and no live, authenticated reader acceptance.
+A green code CI run **does not prove** that the existing private
+novels need or have received this repair. See the
+[operation and recovery guide](FREEWEBNOVEL_CHAPTER_TITLES.md).
 
 ## Verified engineering and cleanup, 26 November 2026
 
