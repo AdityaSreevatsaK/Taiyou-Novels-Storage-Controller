@@ -201,6 +201,41 @@ class SourceTitleTests(unittest.TestCase):
         original, epub = make_archive(titles)
         self.assertEqual(opening_titles(original, epub, URL), (False, 4))
 
+    def test_detect_opening_suffix_only_in_epub_chapter_heading(self):
+        original, epub = make_archive(["Chapter 1", "Chapter 2", "Chapter 3"])
+        with ZipFile(BytesIO(epub)) as source:
+            members = {m.filename: source.read(m) for m in source.infolist()}
+        chapter = "OEBPS/chap000001.xhtml"
+        members[chapter] = members[chapter].replace(
+            b"Chapter 1</h3>", b"Chapter 1 | Free Web Novel</h3>")
+        edited = BytesIO()
+        with ZipFile(edited, "w") as target:
+            for name, raw in members.items():
+                target.writestr(name, raw)
+        with ZipFile(BytesIO(original)) as source:
+            outer_members = {m.filename: source.read(m) for m in source.infolist()}
+        outer_members["book/source.epub"] = edited.getvalue()
+        changed = BytesIO()
+        with ZipFile(changed, "w") as target:
+            for name, raw in outer_members.items():
+                target.writestr(name, raw)
+        self.assertEqual(opening_titles(changed.getvalue(), edited.getvalue(), URL),
+                         (True, 3))
+        with self.assertRaisesRegex(TitleRepairError, "heading"):
+            repair_novel(changed.getvalue(), edited.getvalue(), URL)
+
+    def test_duplicate_archive_members_fail_closed(self):
+        original, epub = make_archive(["Chapter 1" + SUFFIX, "Chapter 2"])
+        with ZipFile(BytesIO(original)) as source:
+            members = [(m.filename, source.read(m)) for m in source.infolist()]
+        corrupt = BytesIO()
+        with ZipFile(corrupt, "w") as target:
+            for name, raw in members:
+                target.writestr(name, raw)
+            target.writestr("book/CHAPTERS.JSON", b"[]")
+        with self.assertRaisesRegex(TitleRepairError, "Duplicate"):
+            opening_titles(corrupt.getvalue(), epub, URL)
+
     def test_mismatched_epub_archive_and_chapter_hash_fail_closed(self):
         a, ep = make_archive(["Chapter 1" + SUFFIX, "Chapter 2"])
         _, wrong_epub = make_archive(["Chapter X" + SUFFIX, "Chapter 2"])
