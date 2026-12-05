@@ -22,6 +22,7 @@ TASKS = {
     "novel-import": "Novel import",
     "bundle-check": "Novel bundle verification",
     "genre-repair": "Genre metadata repair",
+    "freewebnovel-titles": "FreeWebNovel chapter titles",
 }
 METRICS = frozenset({
     "Total novels", "Standalone covers present", "Standalone covers absent",
@@ -47,6 +48,9 @@ METRICS = frozenset({
     "Novels updated", "Genres restored", "Descriptions restored",
     "Statuses restored", "Already tagged", "Unknown source",
     "Ambiguous source", "Missing genres",
+    "FreeWebNovel novels", "Novels screened", "Novels triggered",
+    "Chapter titles audited", "Chapter titles to correct",
+    "Novels blocked", "Novels repaired", "Private backups verified",
 })
 # Strict numeric values are essential: never echo arbitrary command output.
 METRIC_LINE = re.compile(r"^\s*([A-Za-z][A-Za-z -]{0,65})\s*:\s*([0-9][0-9,]*)\s*$")

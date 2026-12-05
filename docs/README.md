@@ -28,6 +28,7 @@ background only and contains out-of-date paths/workflows.
 | [Retriever → Controller → Library contract](ECOSYSTEM_IMPORT_CONTRACT.md) | Cross-repo export manifest, private HF import and Reader compatibility, with exact acceptance evidence |
 | [Library inspection](LIBRARY_INSPECTION.md) | Chapter inventory, cover audit, integrity, local Retriever comparison, evidence levels |
 | [Source metadata audit and repair](METADATA_REPAIR.md) | Missing synopsis/genre/status report and safe one-novel catalogue-only JSON repair |
+| [FreeWebNovel chapter title repair](FREEWEBNOVEL_CHAPTER_TITLES.md) | GitHub-only first-three-title preview, full book audit and individually backed-up repair |
 | [Data safety and recovery](SAFETY_AND_RECOVERY.md) | Cache cleanup, backups, full reset, confirmation and recovery limitations |
 | [GitHub Actions](GITHUB_ACTIONS.md) | Run private checks, configure tokens and review automated workflows |
 

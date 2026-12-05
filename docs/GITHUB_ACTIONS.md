@@ -75,6 +75,7 @@ The current active workflow inventory is enforced by `tests/test_github_workflow
 | **HF - Import Novel-Retriever bundle (cloud only)** | Pull a checked, complete export directly from another GitHub Actions run and upload it to PRIVATE HF without downloading it to Windows |
 | **HF - Upload covers from Novel-Retriever artifact** | Manual preview, optional approved cover upload |
 | **HF - Restore novel genres from original download artifacts** | Optional specialised historical repair |
+| **HF - Audit and fix FreeWebNovel chapter title suffixes** | Manual preview then private-backed, guarded title-only correction |
 | **Release - publish after green master CI** | Version-guarded code-only release |
 
 ## Verify cloud readiness without writing data
@@ -96,6 +97,18 @@ and credentials. It **does not prove storage-region compatibility** or
 guarantee an actual server-side copy will succeed; that must be confirmed by
 a separately authorised real backup, and any failure must stop without
 silently switching to full downloads.
+
+## FreeWebNovel chapter title suffix maintenance
+
+The manual [**HF - Audit and fix FreeWebNovel chapter title suffixes**](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/workflows/hf-fix-freewebnovel-titles.yml)
+Action first checks the earliest 3 chapter titles of each FreeWebNovel
+novel. If any title ends in the exact ` | Free Web Novel` suffix,
+it audits the whole book and proposes surgical corrections in the
+ZIP's chapter manifest/TXT and EPUB NCX/XHTML chapter titles.
+The preview is read-only; the separate apply requires a verified
+per-book private backup and revision-guarded source commit. Ordinary
+CI never accesses private novel data. Only numeric counts are printed.
+See [full instructions and recovery boundaries](FREEWEBNOVEL_CHAPTER_TITLES.md).
 
 ## Cloud-only novel import from Novel-Retriever
 

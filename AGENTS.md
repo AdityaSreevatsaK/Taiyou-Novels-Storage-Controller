@@ -114,8 +114,9 @@ See the full [AI Agent Playbook](docs/AI_AGENT_PLAYBOOK.md) for investigative, i
 - Quick/manifest inspections give **limited evidence**; only deep inspection checks the relevant file bytes.
 - This repository does not operate a continuously deployed service. GitHub Actions and the separate Cloudflare Reader are different systems.
 - The historical folder migration has already completed. Its one-shot Actions are retired; never re-run its apply steps merely for verification.
-- Bulk upload can auto-match local sidecar images in `covers/`, but it does **not** yet extract embedded ZIP/EPUB artwork into a standalone `coverPath` during the same import (open issue [#54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54)).
-- Metadata repair/parser currently support only `Completed` and `Ongoing`; `Hiatus` and `Dropped` remain open work ([#46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46)).
+- Bulk upload already extracts genuine validated EPUB/ZIP embedded covers when no matching local sidecar exists. Missing/ambiguous art is never guessed, and an existing linked cover is never silently replaced (merged [PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71)).
+- The metadata repair/parser already supports canonical `Completed`, `Ongoing`, `Hiatus` and `Dropped` with verified aliases, independently from personal reading status (merged [PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70)).
+- Source title maintenance is explicit and manual: [FreeWebNovel title suffix correction](docs/FREEWEBNOVEL_CHAPTER_TITLES.md). The default preview is read-only; apply requires private independently verified per-book backups and source parent-revision checks.
 - A synthetic/CI test pass is not a real production HF write validation, and a code merge is not a live dataset update.
 
 ## Privacy and documentation upkeep

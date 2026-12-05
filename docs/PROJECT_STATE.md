@@ -5,6 +5,23 @@
 > **This is a dated snapshot, not a live status API.** It was inspected against remote `master` at `a40c01173df425aa94c445e7e221fd61f8e7fb34` on **21 November 2026**. Before every substantial task, agents MUST refresh the live repository, Git and issue state as described in [AGENTS.md](../AGENTS.md) and [AI_AGENT_PLAYBOOK.md](AI_AGENT_PLAYBOOK.md). Never assume this file is still current.
 
 
+## 6 December 2026: FreeWebNovel chapter title maintenance proposed
+
+Current inspected Controller `master`:
+`b92e9b842dd9b65ac4adde889e2a75c018ba8e32`.
+No open PRs or issues at task start; latest master CI
+[#46451870522](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/46451870522)
+passed. The new manual title-maintenance workflow/implementation is
+**proposed pending PR CI, merge and private acceptance**. It scans
+first 3 FreeWebNovel title labels in the original ZIP and EPUB TOC,
+fully audits any triggered novel, and plans exact suffix removal in
+chapter manifest, TXT first line, EPUB NCX and XHTML chapter headings.
+`apply_changes=false` remains the default, with per-book private
+backup, full SHA-256 read-back and `parent_commit` guards on apply.
+No production books have been scanned or changed in this engineering
+branch. The root agent instructions' previously stale limitations for
+covers and publication statuses are corrected in this PR.
+
 ## Verified engineering and cleanup, 26 November 2026
 
 The Controller's `master` was refreshed at
