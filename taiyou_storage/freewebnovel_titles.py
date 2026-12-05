@@ -92,6 +92,9 @@ def _archive_components(archive: bytes, epub: bytes, source_url: str):
         raise TitleRepairError("Original book exceeds the Controller safety budget")
     with ZipFile(BytesIO(archive)) as z:
         validate_zip_budget(z)
+        names = [item.filename.replace("\\", "/").casefold() for item in z.infolist()]
+        if len(names) != len(set(names)):
+            raise TitleRepairError("Duplicate or case-aliasing original ZIP members")
         source = _one(z, "source.epub")
         chapter_manifest = _one(z, "chapters.json")
         metadata_file = _one(z, "metadata.json")
@@ -134,6 +137,9 @@ def _archive_components(archive: bytes, epub: bytes, source_url: str):
 def _epub_navigation(epub: bytes, chapter_count: int):
     with ZipFile(BytesIO(epub)) as z:
         validate_zip_budget(z, epub=True)
+        names = [item.filename.replace("\\", "/").casefold() for item in z.infolist()]
+        if len(names) != len(set(names)):
+            raise TitleRepairError("Duplicate or case-aliasing EPUB members")
         if z.read("mimetype") != b"application/epub+zip":
             raise TitleRepairError("Unrecognised EPUB type")
         container = _xml(z.read("META-INF/container.xml"))
@@ -219,10 +225,29 @@ def opening_titles(archive: bytes, epub: bytes, source_url: str) -> tuple[bool, 
     _, _, rows = _archive_components(archive, epub, source_url)
     toc = _epub_navigation(epub, len(rows))
     upto = min(3, len(rows))
-    trigger = any(
-        clean_title(rows[i]["title"]) != rows[i]["title"]
-        or clean_title(toc[i]) != toc[i]
-        for i in range(upto))
+    titles = [rows[i]["title"] for i in range(upto)] + toc[:upto]
+    # The first-three gate also sees a suffix present only in the chapter's
+    # on-page heading or original TXT, rather than silently skipping it.
+    with ZipFile(BytesIO(archive)) as z, ZipFile(BytesIO(epub)) as book:
+        manifest = _one(z, "chapters.json")
+        base = PurePosixPath(manifest.filename).parent
+        for i in range(upto):
+            raw = z.read(str(base / rows[i]["file"]))
+            header, newline, _ = raw.partition(b"\n")
+            if not newline:
+                raise TitleRepairError("Original TXT has no chapter title line")
+            try:
+                titles.append(header.rstrip(b"\r").decode("utf-8"))
+            except UnicodeError as exc:
+                raise TitleRepairError("Invalid chapter title encoding") from exc
+            root = _xml(book.read(f"OEBPS/chap{i+1:06d}.xhtml"))
+            head = root.find(f"{XHTML}head/{XHTML}title")
+            headings = [node for node in root.findall(f".//{XHTML}h3")
+                        if "fff_chapter_title" in node.get("class", "").split()]
+            if head is None or len(headings) != 1:
+                raise TitleRepairError("Missing required source chapter heading")
+            titles.extend((head.text or "", headings[0].text or ""))
+    trigger = any(clean_title(title) != title for title in titles)
     return trigger, len(rows)
 
 
