@@ -264,8 +264,8 @@ def repair_novel(archive: bytes, epub: bytes, source_url: str) -> tuple[bytes, b
         raise TitleRepairError("EPUB TOC and original chapter index disagree")
     titles = [clean_title(value) for value in original_titles]
     changed = sum(old != new for old, new in zip(original_titles, titles))
-    if not changed:
-        return archive, epub, 0
+    # Validate EVERY original title representation before declaring a book
+    # unchanged. A chapter heading/TXT can be tainted even when TOC is clean.
     next_epub = _rewrite_epub(epub, original_titles, titles)
     modified = {source_member: next_epub}
     with ZipFile(BytesIO(archive)) as z:
@@ -292,6 +292,8 @@ def repair_novel(archive: bytes, epub: bytes, source_url: str) -> tuple[bytes, b
                                  + (b"\r" if has_cr else b"") + sep + tail)
                 row["title"] = new_title
                 row["sha256"] = sha256(modified[key]).hexdigest()
+        if not changed:
+            return archive, epub, 0
         modified[manifest_member] = (json.dumps(updated_rows, ensure_ascii=False,
                                                 indent=2) + "\n").encode("utf-8")
     next_archive = _rewrite_zip(modified, archive)
