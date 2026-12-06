@@ -1,3 +1,4 @@
+# Final test rerun: validate ZIP contents and manifest ignoring only entry-date metadata.
 name: "HF - One-shot remove byte-verified synthetic backup destinations"
 on:
   push:
