@@ -1,4 +1,4 @@
-name: "HF - Temporary audit of retired test datasets"
+name: "HF - One-shot remove verified retired test datasets"
 
 on:
   push:
@@ -28,9 +28,10 @@ jobs:
           python-version: "3.12"
       - name: Install pinned Hub client
         run: python -m pip install -r requirements.txt
-      - name: Verify ten exact obsolete test datasets, no deletion
+      - name: Reverify exact synthetic fixtures and delete verified obsolete repos only
         env:
-          HF_TEST_DATASET_CLEANUP_MODE: audit
+          HF_TEST_DATASET_CLEANUP_MODE: apply
+          HF_TEST_DATASET_CLEANUP_APPROVED: DELETE_EXACT_SYNTHETIC_ONLY
           HF_DISPOSABLE_TEST_TOKEN: ${{ secrets.HF_DISPOSABLE_TEST_TOKEN }}
           HF_STORAGE_CONTROLLER_TOKEN: ${{ secrets.HF_STORAGE_CONTROLLER_TOKEN }}
           HF_HUB_DISABLE_PROGRESS_BARS: "1"

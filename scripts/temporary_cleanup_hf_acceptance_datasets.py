@@ -187,6 +187,10 @@ def inventory(api, tokens: list[str], *, apply: bool):
     stats = {"Candidates": len(target), "Verified": 0,
              "Inaccessible or absent": 0, "Blocked": 0,
              "Deleted": 0, "Delete errors": 0, "Protected deletions": 0}
+    # Only group-level results, never private dataset names/IDs or file paths.
+    for kind in ("source", "destination", "import", "readable"):
+        for outcome in ("Verified", "Blocked", "Inaccessible"):
+            stats[f"{outcome} {kind}"] = 0
     verified = []
     for repo, (kind, date) in target.items():
         accessible = False
@@ -205,10 +209,13 @@ def inventory(api, tokens: list[str], *, apply: bool):
         if authorised:
             verified.append((repo, kind, date, sha, authorised))
             stats["Verified"] += 1
+            stats[f"Verified {kind}"] += 1
         elif accessible:
             stats["Blocked"] += 1
+            stats[f"Blocked {kind}"] += 1
         else:
             stats["Inaccessible or absent"] += 1
+            stats[f"Inaccessible {kind}"] += 1
     if apply:
         for repo, kind, date, sha, token in verified:
             try:

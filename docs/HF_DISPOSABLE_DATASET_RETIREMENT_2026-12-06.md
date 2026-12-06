@@ -64,3 +64,21 @@ historical record for future engineering audit.
 **Important:** passing GitHub CI does not establish any Hugging Face
 deletion. Only the live, independently checked cleanup Action's result
 can support a claim that repositories were actually removed.
+
+## Live audit and deletion gate
+
+- [Audit-only run #47686176676](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686176676)
+  **passed** without deletion: 10 expected candidate datasets,
+  5 strictly verified, 4 present but blocked by one or more provenance
+  gates, 1 inaccessible or absent. **Zero deletions**.
+- A separate change is proposed to enable the already unit-tested
+  deletion path for **only the five independently verified candidates**.
+  Before each deletion, it repeats all checks at the latest immutable SHA.
+  If any candidate changes, has extra content, cannot be authenticated or
+  does not match the known synthetic fixture, it remains untouched.
+- The planned apply workflow outputs aggregate counts by synthetic
+  candidate type only. Any candidate still blocked or inaccessible
+  is *not* deleted. If deletion API permission is missing, the dataset
+  remains intact, and that outcome must be reported.
+- After apply, inspect its completed run, then retire the Action and
+  helper. Do not claim any deletion based on CI or a plan.
