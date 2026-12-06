@@ -75,3 +75,32 @@ can support a claim that repositories were actually removed.
 - This follow-up PR retires the temporary GitHub Action, deletion script and their tests, preventing accidental replay. Evidence is kept in this document and historical GitHub Actions runs.
 
 **Remaining work:** inspect the four blocked destination inventories privately and resolve the readable-folder dataset's access/existence, if further removal is desired. No deletion should be attempted by prefix matching, without confirming all contained data is synthetic. The permanent production backup workflows remain in place.
+
+## Follow-up: four private backup destinations, 7 December 2026
+
+The read-only post-cleanup [inventory run #47695207567](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47695207567)
+**passed**, inspecting exactly the four historical destinations.
+All four were private with matching owner identity, creation-date windows
+and immutable snapshot SHA structure. The earlier deletion predicate
+incorrectly disallowed the original repository's auto-generated
+`.gitattributes` object copied under `snapshots/<sha>/files/`.
+
+- Three partial-copy destinations contained exactly three snapshot files
+  each: two synthetic fixtures and copied `.gitattributes`.
+- The completed full-verified destination contained exactly seven snapshot
+  files: five synthetic fixtures, copied `.gitattributes`, and its
+  independently verified-backup manifest.
+- All four had **zero unexpected filenames or extra directories** at
+  the revision used for the inventory. This alone is not byte-level proof.
+- A separate follow-up change adds byte-for-byte verification of every
+  synthetic file against the original deterministic fixture generator,
+  compares copied `.gitattributes` to its own HF-generated root baseline,
+  and checks the full-backup manifest's source-repo, source-revision,
+  file sizes and SHA-256 entries. Delete is permitted **only if every
+  check passes at a fresh pinned revision**. There is no generic name-based
+  deletion and no use of public/private production novel files.
+
+**Do not record the destinations as deleted until a successful live
+post-merge Actions run confirms their exact disappearance.** The older
+`Taiyou-Readable-Folder-Test` remains out of scope and must not be
+removed as a side effect.
