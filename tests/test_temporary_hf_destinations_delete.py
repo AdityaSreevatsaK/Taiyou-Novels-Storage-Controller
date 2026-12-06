@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from hashlib import sha256
+from io import BytesIO
+from zipfile import ZipFile, ZipInfo
 import json
 from types import SimpleNamespace
 import unittest
@@ -78,6 +80,22 @@ def read_fixture(api):
     return read
 
 
+def retime(original: bytes, replace: dict[str, bytes] | None = None) -> bytes:
+    """Repackage identical content with a different ZIP entry date."""
+    replace = replace or {}
+    buffer = BytesIO()
+    with ZipFile(BytesIO(original)) as before, ZipFile(buffer, "w") as after:
+        for entry in before.infolist():
+            copied = ZipInfo(entry.filename, date_time=(2002, 1, 3, 4, 5, 6))
+            copied.compress_type = entry.compress_type
+            copied.external_attr = entry.external_attr
+            copied.create_system = entry.create_system
+            copied.extra = entry.extra
+            copied.comment = entry.comment
+            after.writestr(copied, replace.get(entry.filename, before.read(entry)))
+    return buffer.getvalue()
+
+
 class ExactDestinationCleanupTests(unittest.TestCase):
     def test_only_known_four_destination_names(self):
         values = {cleanup.target(run, att) for run, att, _ in cleanup.RUNS}
@@ -101,6 +119,45 @@ class ExactDestinationCleanupTests(unittest.TestCase):
         self.assertEqual(result["Deleted"], 4)
         self.assertEqual(result["Gone confirmed"], 4)
         self.assertEqual(result["Protected deletions"], 0)
+
+
+    def test_full_archive_timestamp_variation_is_content_equivalent(self):
+        hub = FakeHF()
+        run, att, date = cleanup.RUNS[3]
+        repo = hub.add(run, att, date, full=True)
+        source = synthetic_files()
+        ep = next(name for name in source if name.endswith("/source.epub"))
+        original = next(name for name in source if name.endswith("/original.zip"))
+        updated_epub = retime(source[ep])
+        updated_zip = retime(source[original], {"source.epub": updated_epub})
+        self.assertNotEqual(updated_epub, source[ep])
+        self.assertNotEqual(updated_zip, source[original])
+        self.assertTrue(cleanup._archive_equivalent(updated_epub, source[ep], epub=True))
+        self.assertTrue(cleanup._archive_equivalent(updated_zip, source[original]))
+        prefix = f"snapshots/{SRC}/files/"
+        hub.items[repo][1][prefix + ep] = updated_epub
+        hub.items[repo][1][prefix + original] = updated_zip
+        receipt_name = f"snapshots/{SRC}/manifest.json"
+        receipt = json.loads(hub.items[repo][1][receipt_name])
+        for entry in receipt["files"]:
+            if entry["path"] in {ep, original}:
+                payload = updated_epub if entry["path"] == ep else updated_zip
+                entry["sha256"] = sha256(payload).hexdigest()
+                entry["size"] = len(payload)
+        hub.items[repo][1][receipt_name] = json.dumps(receipt).encode()
+        with patch.object(cleanup, "_read", side_effect=read_fixture(hub)):
+            self.assertEqual(cleanup.validate(hub, "token", run, att, date), DEST)
+
+    def test_archive_payload_tampering_is_never_accepted_as_timestamp_variance(self):
+        fixtures = synthetic_files()
+        epub = next(name for name in fixtures if name.endswith("/source.epub"))
+        stored = fixtures[epub]
+        with ZipFile(BytesIO(stored)) as z:
+            original = z.read("OEBPS/chapter.xhtml")
+        bad = retime(stored, {"OEBPS/chapter.xhtml":
+                             original.replace(b"Fictional acceptance",
+                                              b"Private unpublished")})
+        self.assertFalse(cleanup._archive_equivalent(bad, stored, epub=True))
 
     def test_synthetic_file_mutation_blocks_deletion(self):
         hub = FakeHF()
