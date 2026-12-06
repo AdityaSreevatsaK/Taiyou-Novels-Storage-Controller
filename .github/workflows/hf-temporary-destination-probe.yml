@@ -31,4 +31,4 @@ jobs:
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
           HF_HUB_DISABLE_TELEMETRY: "1"
           HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-        run: python scripts/temporary_hf_destinations_delete.py
+        run: python -m scripts.temporary_hf_destinations_delete
