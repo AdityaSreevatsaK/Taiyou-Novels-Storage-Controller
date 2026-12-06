@@ -5,6 +5,24 @@
 > **This is a dated snapshot, not a live status API.** It was inspected against remote `master` at `a40c01173df425aa94c445e7e221fd61f8e7fb34` on **21 November 2026**. Before every substantial task, agents MUST refresh the live repository, Git and issue state as described in [AGENTS.md](../AGENTS.md) and [AI_AGENT_PLAYBOOK.md](AI_AGENT_PLAYBOOK.md). Never assume this file is still current.
 
 
+## Verified private synthetic dataset cleanup, 7 December 2026
+
+[PR #76](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/76) introduced a one-shot read-only HF dataset audit. Live run
+[#47686176676](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686176676)
+found 10 exact historical synthetic candidates: 5 verified, 4 blocked, 1 inaccessible.
+
+[PR #77](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/77) enabled verification-gated deletion only for exact known synthetic IDs. The live
+[apply run #47686493163](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686493163)
+**succeeded**: 4 synthetic backup sources and 1 synthetic cloud-import dataset were deleted. 0 deletion errors, 0 protected deletions; 4 backup destinations still blocked by safe verification rules; the older readable-folder test dataset remained inaccessible/absent.
+
+**Permanent production Hugging Face datasets** `Taiyous-Novels`,
+`Taiyous-Manga`, `Taiyous-Novels-Backup` and unrelated
+`AlphaAgent-Data` were explicitly excluded. Their contents were not
+modified by this cleanup. The one-shot deletion workflow, helper and
+offline tests are retired in the current cleanup PR, while the permanent
+backup/import/inspection workflows remain. See
+[the retirement inventory](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md).
+
 ## Verified FreeWebNovel chapter-title maintenance, 6 December 2026
 
 [PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74)
