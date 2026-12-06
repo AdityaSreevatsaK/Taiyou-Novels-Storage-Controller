@@ -1,4 +1,4 @@
-name: "HF - Temporary private acceptance destination inventory"
+name: "HF - One-shot remove byte-verified synthetic backup destinations"
 on:
   push:
     branches: [master]
@@ -23,11 +23,12 @@ jobs:
           python-version: "3.12"
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.txt
-      - name: Inspect four exact historical private destinations without writes
+      - name: Verify original synthetic bytes and delete only four exact destinations
         env:
+          HF_EXACT_DESTINATION_CLEANUP: DELETE_VERIFIED_FOUR_SYNTHETIC_DESTINATIONS
           HF_DISPOSABLE_TEST_TOKEN: ${{ secrets.HF_DISPOSABLE_TEST_TOKEN }}
           HF_STORAGE_CONTROLLER_TOKEN: ${{ secrets.HF_STORAGE_CONTROLLER_TOKEN }}
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
           HF_HUB_DISABLE_TELEMETRY: "1"
           HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-        run: python scripts/temporary_hf_destinations_probe.py
+        run: python scripts/temporary_hf_destinations_delete.py
