@@ -1,0 +1,66 @@
+# Private Hugging Face acceptance dataset retirement, 6 December 2026
+
+This one-off cleanup applies **only** to the author's old, private synthetic
+acceptance datasets. It does not clear the contents of any production dataset.
+
+## Source evidence
+
+The [Controller](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller)
+contains the test-harness code that generated exactly these names, with run IDs
+confirmed against GitHub Actions' immutable historical runs:
+
+| Test | Historical GitHub run | Expected datasets |
+| --- | --- | ---: |
+| Remote backup resumed after token update | [45124863333](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45124863333), attempt 2 | 2 |
+| Remote backup error-origin diagnostic | [45240902309](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45240902309) | 2 |
+| Xet compatibility diagnostic | [45435388468](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45435388468) | 2 |
+| Full-verified backup synthetic acceptance | [45436984800](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45436984800) | 2 |
+| Novel cloud-import synthetic acceptance | [45836547414](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45836547414) | 1 |
+| Readable folder historical acceptance | [43431262417](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/43431262417) | 1 |
+
+The first **nine** repositories were created by the test-only harnesses,
+with unique GitHub run and attempt suffixes. Their workflows were retired
+in PR #73. The tenth was manually pre-created for the completed 13 November
+readable-folder migration test, and its workflow is also retired.
+
+## Protected datasets
+
+- `AdityaSreevatsaK/Taiyous-Novels`: **keep**, production novels.
+- `AdityaSreevatsaK/Taiyous-Manga`: **keep**, production manga.
+- `AdityaSreevatsaK/Taiyous-Novels-Backup`: **keep**, private
+  backups and original-source preservation. Do not delete merely because
+  it has a low recent download count.
+- `AdityaSreevatsaK/AlphaAgent-Data`: **keep**, unrelated external
+  application dataset, with a viewer rather than owner relationship
+  shown in the supplied account screenshot.
+
+## Verification before any deletion
+
+The temporary code and GitHub Action:
+
+1. List **only ten exact fixed IDs**, not arbitrary prefixes, repository
+   names, HF search results or command-line supplied targets.
+2. Verify the correct authenticated HF owner, exact private namespace,
+   dataset type, immutable revision and expected creation-date windows.
+3. For synthetic backup sources, require the exact fixture inventory,
+   `synthetic_only` marker and the single fixed dummy book ID.
+4. For synthetic destinations, accept only synthetic snapshot and receipt
+   locations, never unrelated personal-state files.
+5. For synthetic imports, require the three precisely named dummy books
+   and known fictional source identifiers.
+6. For readable migration, require an empty/baseline-only repository.
+   Any later unrelated contents block deletion.
+7. In a **separate** change, allow deletion only for verified candidates,
+   rechecking private metadata and revision immediately before each
+   exact `HfApi.delete_repo(repo_type="dataset")` call.
+8. Record public **numeric counts only**, never private dataset paths or
+   raw HF error messages. Skip inaccessible, unexpected or changed repos.
+
+No changes to public GitHub source files, production HF datasets, backups,
+novel text or user account access controls are required. After a successful
+cleanup, retire the temporary Action and deletion helper; retain this
+historical record for future engineering audit.
+
+**Important:** passing GitHub CI does not establish any Hugging Face
+deletion. Only the live, independently checked cleanup Action's result
+can support a claim that repositories were actually removed.
