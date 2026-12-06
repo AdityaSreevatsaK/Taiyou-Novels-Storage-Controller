@@ -36,7 +36,7 @@ readable-folder migration test, and its workflow is also retired.
 
 ## Verification before any deletion
 
-The temporary code and GitHub Action:
+The retired, temporary cleanup code and GitHub Action:
 
 1. List **only ten exact fixed IDs**, not arbitrary prefixes, repository
    names, HF search results or command-line supplied targets.
@@ -57,28 +57,21 @@ The temporary code and GitHub Action:
    raw HF error messages. Skip inaccessible, unexpected or changed repos.
 
 No changes to public GitHub source files, production HF datasets, backups,
-novel text or user account access controls are required. After a successful
-cleanup, retire the temporary Action and deletion helper; retain this
-historical record for future engineering audit.
+novel text or user account access controls are required. After the live cleanup, the temporary Action and deletion helper were
+retired; this historical record and the Actions evidence are retained.
 
 **Important:** passing GitHub CI does not establish any Hugging Face
 deletion. Only the live, independently checked cleanup Action's result
 can support a claim that repositories were actually removed.
 
-## Live audit and deletion gate
+## Verified live cleanup: 7 December 2026
 
-- [Audit-only run #47686176676](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686176676)
-  **passed** without deletion: 10 expected candidate datasets,
-  5 strictly verified, 4 present but blocked by one or more provenance
-  gates, 1 inaccessible or absent. **Zero deletions**.
-- A separate change is proposed to enable the already unit-tested
-  deletion path for **only the five independently verified candidates**.
-  Before each deletion, it repeats all checks at the latest immutable SHA.
-  If any candidate changes, has extra content, cannot be authenticated or
-  does not match the known synthetic fixture, it remains untouched.
-- The planned apply workflow outputs aggregate counts by synthetic
-  candidate type only. Any candidate still blocked or inaccessible
-  is *not* deleted. If deletion API permission is missing, the dataset
-  remains intact, and that outcome must be reported.
-- After apply, inspect its completed run, then retire the Action and
-  helper. Do not claim any deletion based on CI or a plan.
+- [Read-only inventory run #47686176676](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686176676): **passed**; 10 candidate datasets, 5 fully verified, 4 blocked, 1 inaccessible, and 0 deleted.
+- [Restricted apply run #47686493163](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686493163): **passed**; reverified the same 5 synthetic candidates and deleted **exactly 5**, with **0 deletion errors and 0 protected deletions**.
+- Deleted classes: **4 disposable backup source datasets** and **1 disposable cloud-import dataset**. No existing production book, artwork or personal record was targeted.
+- **4 backup destination datasets** were accessible but failed strict synthetic-file verification. They have **not** been deleted or proven to contain only disposable data.
+- **1 readable-folder test dataset** was inaccessible or absent with the available credentials. It has **not** been deleted.
+- The production Novels, Manga and Novels-Backup datasets and unrelated AlphaAgent-Data are explicitly protected and untouched by the cleanup.
+- This follow-up PR retires the temporary GitHub Action, deletion script and their tests, preventing accidental replay. Evidence is kept in this document and historical GitHub Actions runs.
+
+**Remaining work:** inspect the four blocked destination inventories privately and resolve the readable-folder dataset's access/existence, if further removal is desired. No deletion should be attempted by prefix matching, without confirming all contained data is synthetic. The permanent production backup workflows remain in place.

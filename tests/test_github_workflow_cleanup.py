@@ -8,8 +8,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 RETAINED = {
     "ci.yml", "hf-inspect.yml", "hf-private-backup.yml",
     "hf-private-reports.yml", "hf-cloud-import.yml", "hf-live-readiness.yml", "hf-restore-genres.yml",
-    "hf-upload-covers-artifact.yml", "hf-fix-freewebnovel-titles.yml",
-    "hf-temporary-test-dataset-cleanup.yml", "release.yml",
+    "hf-upload-covers-artifact.yml", "hf-fix-freewebnovel-titles.yml", "release.yml",
 }
 RETIRED = {
     "hf-migrate-readable-folders.yml",
@@ -23,6 +22,7 @@ RETIRED = {
     "hf-disposable-backup-acceptance.yml",
     "hf-disposable-full-verified-acceptance.yml",
     "hf-disposable-cloud-import-acceptance.yml",
+    "hf-temporary-test-dataset-cleanup.yml",
 }
 
 
