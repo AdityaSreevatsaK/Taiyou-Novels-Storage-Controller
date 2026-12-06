@@ -104,3 +104,26 @@ incorrectly disallowed the original repository's auto-generated
 post-merge Actions run confirms their exact disappearance.** The older
 `Taiyou-Readable-Folder-Test` remains out of scope and must not be
 removed as a side effect.
+
+## Final full-verified destination compatibility check, 7 December 2026
+
+- [Byte-verified deletion run #47695849705](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47695849705)
+  passed: **3 additional** historical partial-copy destinations deleted,
+  with 3 confirmed disappearances, zero deletion errors and no protected
+  deletion. Cumulative confirmed deletions: **8 synthetic datasets**.
+- Read-only [destination probe #47695207567, attempt 2](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47695207567)
+  confirmed the **remaining** repository is the one completed,
+  full-verified snapshot from run #45436984800. It is private with exactly
+  six copied snapshot files plus its manifest. No unrecognised file names.
+- Its ZIP/EPUB fixtures were created at a specific historical time;
+  Python `ZipFile.writestr` embeds entry timestamps, so regenerating the
+  same fully synthetic book today need not yield identical archive bytes.
+  The new stricter follow-up verifier allows differences in ZIP entry dates
+  **only**. All ZIP member names, compression, attributes and every file
+  payload must still match the deterministic test fixture; the ZIP must
+  embed exactly the separately saved EPUB bytes, and every manifest hash,
+  size, source identity and pinned SHA must remain valid.
+- The remaining repository is not authorised for deletion merely because
+  its name looks like a test. Only a completed live post-merge check that
+  independently proves these invariants and confirms deletion can establish
+  final cleanup. The older readable-folder test dataset remains out of scope.
