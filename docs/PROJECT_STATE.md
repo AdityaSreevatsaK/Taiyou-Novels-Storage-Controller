@@ -5,6 +5,25 @@
 > **This is a dated snapshot, not a live status API.** It was inspected against remote `master` at `a40c01173df425aa94c445e7e221fd61f8e7fb34` on **21 November 2026**. Before every substantial task, agents MUST refresh the live repository, Git and issue state as described in [AGENTS.md](../AGENTS.md) and [AI_AGENT_PLAYBOOK.md](AI_AGENT_PLAYBOOK.md). Never assume this file is still current.
 
 
+## Final acceptance-dataset cleanup, 7 December 2026
+
+The four remaining private backup destinations were inspected and independently
+verified as **synthetic-only**. The previous cleanup's restrictive allowlist
+missed the automatic copy of `.gitattributes` under backup snapshots;
+the remaining fully verified EPUB/ZIP archive also had differing ZIP entry
+timestamps despite byte-identical stored fictional chapter content.
+
+- [Probe #47695207567](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47695207567): zero unexpected snapshot file paths across four destinations.
+- [Verified deletion #47695849705](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47695849705): three partial backup destinations removed, 3 disappearances confirmed.
+- [Verified full-backup deletion #47696569234](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47696569234): last full backup destination removed, disappearance confirmed; verified contents, embedded EPUB, metadata and private manifest independently.
+- Including the earlier five source/import deletions, the Controller now has **nine confirmed synthetic dataset deletions**, zero deletion errors and no protected dataset removals.
+- The one-shot inventory/deletion Action, temporary helpers and CI-only tests are retired. Production backup/import/inspection Actions remain unchanged.
+
+The previous cleanup's five unresolved repositories have now narrowed to
+**one**: `Taiyou-Readable-Folder-Test`, previously inaccessible or absent.
+No deletion of that dataset was attempted. Do not confuse synthetic test
+cleanup with validation or modification of actual production books.
+
 ## Verified private synthetic dataset cleanup, 7 December 2026
 
 [PR #76](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/76) introduced a one-shot read-only HF dataset audit. Live run

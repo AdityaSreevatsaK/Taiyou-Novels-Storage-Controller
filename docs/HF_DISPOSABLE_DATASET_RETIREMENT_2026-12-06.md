@@ -127,3 +127,31 @@ removed as a side effect.
   its name looks like a test. Only a completed live post-merge check that
   independently proves these invariants and confirms deletion can establish
   final cleanup. The older readable-folder test dataset remains out of scope.
+
+## Completion: 7 December 2026
+
+- [Verified partial-destination deletion #47695849705](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47695849705)
+  confirmed **3 more synthetic datasets deleted and gone**, zero deletion
+  errors and zero protected deletions.
+- [Final full-destination deletion #47696569234](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47696569234)
+  confirmed **1 additional synthetic dataset deleted and gone** after
+  comparing all EPUB and ZIP entry names, ordering, compression, attributes,
+  all chapter/body payload bytes and the completed private backup manifest.
+  ZIP packaging timestamps were the only permitted differences.
+- Combined with [first cleanup #47686493163](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47686493163)
+  (5 verified deletions), **9 synthetic datasets were deleted**:
+  4 backup sources, 4 backup destinations and 1 cloud-import acceptance.
+  All deletion errors and protected deletion counts were **zero**.
+- The temporary destination inventory Action, exact-target delete helper
+  and standalone tests have been removed after successful verification;
+  this dated ledger and historical GitHub run results are retained.
+- Protected production datasets `Taiyous-Novels`,
+  `Taiyous-Novels-Backup`, `Taiyous-Manga` and unrelated
+  `AlphaAgent-Data` were not deletion targets.
+- **Outstanding:** `Taiyou-Readable-Folder-Test` was previously
+  inaccessible/absent to the available credentials; it was never
+  removed by these workflows. Its continued existence and contents
+  should be separately verified before any additional deletion.
+
+This final confirmed outcome supersedes intermediate *proposed*,
+*blocked* and *pending* statements in the chronological sections above.
