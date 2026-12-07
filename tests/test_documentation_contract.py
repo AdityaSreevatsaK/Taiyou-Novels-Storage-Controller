@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = (
     "README.md",
     "AGENTS.md",
+    "CONTRIBUTING.md",
     "docs/README.md",
     "docs/PROJECT_VISION_AND_HISTORY.md",
     "docs/ARCHITECTURE.md",
@@ -69,18 +70,21 @@ class DocumentationContractTests(unittest.TestCase):
             "Partially implemented",
             "Deprecated/retired",
             "Historical",
+            "CONTRIBUTING.md",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, agent)
 
-    def test_project_state_is_dated_and_tracks_current_open_gaps(self):
+    def test_project_state_is_dated_and_does_not_revive_closed_gaps(self):
         state = (ROOT / "docs/PROJECT_STATE.md").read_text(encoding="utf-8")
         for phrase in (
             "not a live status API",
-            "a40c01173df425aa94c445e7e221fd61f8e7fb34",
-            "issues/46",
-            "issues/54",
-            "Not inspected or changed during this documentation review",
+            "b365f03aa1452d7d5354d1277782067a43ce609d",
+            "21 November 2026 (superseded)",
+            "issue #54 closed",
+            "issue #46 closed",
+            "nine confirmed synthetic dataset deletions",
+            "did **not** inspect current production HF catalogue contents",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, state)
