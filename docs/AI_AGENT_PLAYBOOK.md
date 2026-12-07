@@ -1,12 +1,12 @@
 # AI agent implementation and maintenance playbook
 
-**Audience:** any AI or human engineer beginning from a new session with only this public repository. **Updated:** 21 November 2026.
+**Audience:** any AI or human engineer beginning from a new session with only this public repository. **Updated:** 7 December 2026.
 
 ## Zero-context orientation (first five minutes)
 
 1. **Confirm target:** `AdityaSreevatsaK/Taiyou-Novels-Storage-Controller`, default branch `master`. This is a *public code repository* controlling a separate *private novel HF dataset*. Do not infer current HF contents from docs.
 2. **Read in order:** root [AGENTS.md](../AGENTS.md), [Vision and history](PROJECT_VISION_AND_HISTORY.md), [Architecture](ARCHITECTURE.md), this playbook, and [Incidents](FAILURES_AND_LESSONS.md).
-3. **Read task-specific guides:** [User commands](USER_GUIDE.md), [Upload](SMART_UPLOAD.md), [Inspection](LIBRARY_INSPECTION.md), [Metadata](METADATA_REPAIR.md), [Safety](SAFETY_AND_RECOVERY.md), [Actions](GITHUB_ACTIONS.md), [Operations](OPERATIONS_AND_DEPLOYMENT.md), [Output](OUTPUT_CONVENTIONS.md), [Roadmap](ROADMAP.md).
+3. **Read task-specific guides:** [User commands](USER_GUIDE.md), [Upload](SMART_UPLOAD.md), [Inspection](LIBRARY_INSPECTION.md), [Metadata](METADATA_REPAIR.md), [FreeWebNovel titles](FREEWEBNOVEL_CHAPTER_TITLES.md), [Safety](SAFETY_AND_RECOVERY.md), [Actions](GITHUB_ACTIONS.md), [Operations](OPERATIONS_AND_DEPLOYMENT.md), [Output](OUTPUT_CONVENTIONS.md), [Roadmap](ROADMAP.md), and [Contributing](../CONTRIBUTING.md).
 4. **Inspect source and tests:** current `taiyou_storage/*.py` modules, call sites, relevant `tests/*.py`, corresponding numbered `.cmd` launcher and `.github/workflows/*.yml`, if applicable.
 5. **Inspect the live Git state:** existing PRs, open branches, exact `master` commit SHA and CI status before making or merging a change. Read the latest user instruction and preserve all unspecified constraints.
 6. **Read the [dated project-state ledger](PROJECT_STATE.md) only as a starting snapshot.** Re-verify every relevant entry against current files, Git refs, PRs, issues and tests.
@@ -87,7 +87,7 @@ py -m unittest discover -s tests -q
 - Add focused tests that fail on the old behaviour and pass with the fix, including error/partial-success paths.
 - Check on **Windows and Ubuntu**, Python **3.11 and 3.12**, through PR CI.
 - Do not use production HF tokens to make CI pass. CI must be synthetic and credential-free.
-- When a real HF API semantic must be verified, use *only* a pre-created private disposable dataset with `HF_DISPOSABLE_TEST_TOKEN` scoped to that dataset; do not create/delete repositories or touch production.
+- When real HF API semantics require acceptance, use a **separately authorised isolated private synthetic dataset**, pre-created or freshly run-specific under a fine-grained `HF_DISPOSABLE_TEST_TOKEN`. Exactly scoped synthetic dataset creation/retirement occurred historically; its Actions are **retired** and must not be repurposed for production. No production mutations for documentation work.
 - Clearly report **not run**, **mock-only**, **live synthetic**, **preview only**, **merged** and **production-applied** separately.
 - Validate the **exact** PR commit whose tests finished; a green older commit or queued run is not a pass.
 
@@ -116,6 +116,13 @@ py -m unittest discover -s tests -q
 - Unique existing novel match; cover importer never creates a new novel.
 - Verify link and bytes; bounded commit group and retry only when safe.
 - Test changed catalogue revision, quotas, partial completion, and Windows file paths with spaces.
+- For normal bulk uploads, inspect `embedded_covers.py`: accept only OPF-declared or unambiguous ZIP artwork, never overwrite an existing link or generate a generic cover.
+
+### FreeWebNovel title maintenance
+
+- Manual trusted-master Action; apply requires an independently verified private per-book backup, the default remains preview-only.
+- Check the first three title representations before auditing a triggered entire book; change only the trailing suffix in chapter manifest, TXT title lines and EPUB TOC/XHTML headings.
+- Preserve chapter prose and all Reader-owned fields. Validate original ZIP/EPUB layouts, hashes and stale revisions. Future downloader fixes belong to Novel-Retriever.
 
 ### Inspect/cleanup
 
