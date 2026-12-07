@@ -1,6 +1,6 @@
 # AGENTS.md: Taiyou Novels Storage Controller
 
-**Last reviewed:** 21 November 2026. **Repository:** `AdityaSreevatsaK/Taiyou-Novels-Storage-Controller`. **Primary branch:** `master`. **Purpose:** dependable Windows-first management of a **PRIVATE** Hugging Face novel dataset, with guarded local operations and limited manual GitHub Actions.
+**Last reviewed:** 7 December 2026 (remote `master` baseline `b365f03aa1452d7d5354d1277782067a43ce609d`; revalidate before use). **Repository:** `AdityaSreevatsaK/Taiyou-Novels-Storage-Controller`. **Primary branch:** `master`. **Purpose:** dependable Windows-first management of a **PRIVATE** Hugging Face novel dataset, with guarded local operations and limited manual GitHub Actions.
 
 > This file is the **current agent entry point**, not a substitute for reading code/tests. The former detailed handbook is preserved at [docs/archive/AGENTS_PRE_2026-11-21.md](docs/archive/AGENTS_PRE_2026-11-21.md) for history. It contains some obsolete features and paths; **do not** execute old workflow procedures based on that archive.
 
@@ -16,6 +16,7 @@
 | What is implemented versus future proposal? | [Roadmap](docs/ROADMAP.md) |
 | What was verified in the latest repository audit? | [Dated project-state snapshot](docs/PROJECT_STATE.md), which MUST be refreshed against live GitHub state before use |
 | Exact command behaviour and maintenance procedures? | [Documentation index](docs/README.md), [User guide](docs/USER_GUIDE.md), [Safety](docs/SAFETY_AND_RECOVERY.md), [Actions](docs/GITHUB_ACTIONS.md) |
+| How do human maintainers propose and test changes? | [Contributing](CONTRIBUTING.md) |
 | Required console and GitHub logging style? | [Output conventions](docs/OUTPUT_CONVENTIONS.md) |
 
 **Authority order:** latest explicit user instruction; verified current source/tests and cross-repo runtime contract; current operational guides; historical notes. Never rely on a historical count, plan or mock CI result as proof of the present private HF dataset.
@@ -31,7 +32,7 @@
 
 ## Hard safety invariants
 
-1. **Never test production mutations.** Offline CI uses synthetic fake HF clients. Real HF acceptance, if specifically necessary, uses a pre-created separate private test dataset and a token scoped only to it. Keep production untouched for code/documentation tasks.
+1. **Never test production mutations.** Offline CI uses synthetic fake HF clients. Separately authorised live HF acceptance may use an isolated pre-created **or run-specific newly created** private synthetic dataset with narrowly scoped test credentials, never production as a fixture. Keep production untouched for code/documentation tasks.
 2. **Fail closed:** refuse public/inaccessible/ambiguous datasets, malformed or orphaned catalogues, stale revisions, identity conflicts and uncertain remote commit results.
 3. **Preview before write:** preserve explicit approval, current-revision/`parent_commit` guards, local content hash checks, bounded batches and safe resume after partial commits. A preview is **not** a successful upload.
 4. **Keep reader data:** preserve IDs, progress, personal tags, ratings, notes, reviews, comments, collections, existing valid source genres/status and unknown app-owned fields. Do not conflate "source novel completed" with "finished reading".
@@ -46,13 +47,13 @@
 | Layer | Files | Current responsibility |
 | --- | --- | --- |
 | HF schema, catalogue validation and identity | `core.py`, `paths.py` | Private dataset v1 catalogue, immutable IDs, legacy/readable paths |
-| ZIP/EPUB upload planning and commit | `upload.py`, `bulk_batch.py`, `local_dedupe.py` | Validated imports, up to 10 novel batch commits, local duplicate checks and optional local `covers/` discovery |
+| ZIP/EPUB upload planning and commit | `upload.py`, `bulk_batch.py`, `local_dedupe.py`, `embedded_covers.py` | Validated imports, up to 10 novel batch commits, local deduplication, sidecar and genuine OPF/ZIP embedded cover discovery |
 | Standalone cover packages and commits | `covers.py`, `cover_batches.py` | Manifest parsing, unique identity matching, image validation and bounded/resumable cover batches |
 | Download and basic catalogue CLI | `downloads.py`, `cli.py` | Original ZIP export, list/conflict/sync and catalogue backup |
 | Inspection and evidence cache | `inspection.py`, `inspection_cli.py`, `inspection_manifest.py`, `inspection_cache.py` | Revision-pinned quick/manifest/deep checks, chapter/cover/integrity reports and cache |
 | Inspection entry points and cleanup | `github_checks.py`, `inspection_cleanup.py`, `manifest_backfill.py` | Count-only Action checks, local reports, local-only cache cleanup and optional sidecar backfill |
 | Private backup and cloud workflows | `actions.py`, `remote_backup.py`, `cloud_readiness.py`, `cloud_import.py` | Private report/snapshot, read-only readiness and completed Retriever bundle verification |
-| Source metadata research and repair | `metadata_repair.py`, `metadata_batch.py`, `metadata_source.py`, `genre_repair.py` | Additive source-field discovery, review/import, guarded catalogue repair and historical artifact recovery |
+| Source metadata research and repair | `metadata_repair.py`, `metadata_batch.py`, `metadata_source.py`, `genre_repair.py`, `freewebnovel_titles.py` | Additive source-field discovery, four-state publication status, guarded catalogue repair, historical artifact recovery and manual title-only chapter repair |
 | Local destructive maintenance | `reset.py` | Backup-first clear of the HF `data/` tree only; never repository deletion |
 | Output and privacy boundary | `console_summary.py`, `github_output.py`, root `console_output.bat` | Concise local output and allowlisted public Action summaries |
 | Historical folder migration | `migrate_folders.py`, `migrate_production.py`, `scripts/verify_disposable_folder_migration.py` | Retained implementation/test history; one-shot production Actions are retired |
@@ -99,7 +100,7 @@ If a task is only a quick factual question, do not perform the entire audit. Thi
 3. Add tests for normal, negative, ambiguous, stale revision, partial-success and failure paths. No production HF access in CI.
 4. Run `py -m pip check`, `py -m compileall -q taiyou_storage tests` and `py -m unittest discover -s tests -q`. CI must pass on Windows and Ubuntu with Python 3.11/3.12 and dependency vulnerability checks.
 5. Validate the exact PR head and completed CI job conclusions before merge. Do not equate "queued" or "started" with "passed".
-6. Document affected user commands, data contracts, workflows, risks and runbooks in the same change. Prefer linking to one current source rather than duplicating stale instructions.
+6. Document affected user commands, data contracts, workflows, risks and runbooks in the same change. Follow [CONTRIBUTING.md](CONTRIBUTING.md), including scope, public-data restrictions and the README/docs/agent/changelog consistency checks. Prefer linking to one current source rather than duplicating stale instructions.
 7. Keep PR titles and descriptions in **Markdown**, with test evidence, security implications and honest boundaries between code merged versus live HF applied.
 8. Do not tag/release unless version/change notes and the code-only release process in [Releasing](docs/RELEASING.md) require it.
 
@@ -117,6 +118,7 @@ See the full [AI Agent Playbook](docs/AI_AGENT_PLAYBOOK.md) for investigative, i
 - Bulk upload already extracts genuine validated EPUB/ZIP embedded covers when no matching local sidecar exists. Missing/ambiguous art is never guessed, and an existing linked cover is never silently replaced (merged [PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71)).
 - The metadata repair/parser already supports canonical `Completed`, `Ongoing`, `Hiatus` and `Dropped` with verified aliases, independently from personal reading status (merged [PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70)).
 - Source title maintenance is explicit and manual: [FreeWebNovel title suffix correction](docs/FREEWEBNOVEL_CHAPTER_TITLES.md). The default preview is read-only; apply requires private independently verified per-book backups and source parent-revision checks.
+- Live synthetic tests proved private full-verified backup and a three-novel cloud import, **not** production backup/import or Reader visibility. One-off synthetic datasets and temporary deletion Actions were retired after 9 byte/provenance-verified dataset removals (7 December 2026). The inaccessible/absent `Taiyou-Readable-Folder-Test` was not removed. See [the dated cleanup record](docs/HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md).
 - A synthetic/CI test pass is not a real production HF write validation, and a code merge is not a live dataset update.
 
 ## Privacy and documentation upkeep

@@ -9,6 +9,7 @@ Start with the [project README](../README.md) for setup and the most-used comman
 | [Project vision, brainstorming and history](PROJECT_VISION_AND_HISTORY.md) | Original goals, key trade-offs, changes over time and related repositories |
 | [Current architecture, codebase and tech stack](ARCHITECTURE.md) | Module map, Python/HF/GitHub integration, data contracts and concurrency |
 | [AI agent playbook](AI_AGENT_PLAYBOOK.md) | Zero-context onboarding, permission gates, development and release checklist, handover template |
+| [Contribution guide](../CONTRIBUTING.md) | How humans and coding agents propose, test, document and safely merge changes |
 | [Failures and lessons learnt](FAILURES_AND_LESSONS.md) | Past incident patterns, fixes, regressions and recovery discipline |
 | [Operations and deployment](OPERATIONS_AND_DEPLOYMENT.md) | Local Windows setup, GitHub Actions, credentials, verification and deployment boundaries |
 | [Roadmap](ROADMAP.md) | Delivered features, prioritised proposals, known limitations and open questions |
@@ -40,6 +41,7 @@ background only and contains out-of-date paths/workflows.
 | [Readable-folder migration history](READABLE_FOLDER_MIGRATION.md) | Completed migration procedure and safety gates, not an active migration Action |
 | [Post-migration verification](POST_MIGRATION_VERIFICATION_2026-11-14.md) | Verified November 2026 migration results |
 | [Cross-repository acceptance history](CROSS_REPO_READABLE_FOLDER_ACCEPTANCE.md) | Historical reader/controller validation |
+| [Synthetic HF dataset cleanup, 7 December 2026](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md) | Exact temporary-test cleanup evidence, nine confirmed deletions and one unresolved readable-folder dataset |
 | [Releasing](RELEASING.md) | CI, release notes and version tagging |
 
 For implementation decisions and agent-maintainer instructions, see [AGENTS.md](../AGENTS.md). For release history, see [CHANGELOG.md](../CHANGELOG.md).

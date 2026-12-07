@@ -232,11 +232,11 @@ Any read/write operation that needs HF credentials requires Actions secrets.
 ## Retired workflows
 
 The one-shot disposable tests for remote-first Xet compatibility, full-verified
-backup and Retriever-shaped cloud import have now been removed from
+backup and Retriever-shaped cloud import were removed from
 `.github/workflows/` after their 24–26 November runs. Their original
 synthetic Python test harnesses, offline regression tests and private-safe
 evidence remain. The actual production backup, cloud-import, inspection and
-readiness workflows are **retained**.
+readiness workflows are **retained**. Additional test-only inventory/deletion Actions were run and retired on 7 December after **nine synthetic dataset deletions** with independent read-back and confirmation; the real production novel, manga and backup datasets were excluded. See the [exact retirement ledger](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md). The older readable-folder test dataset was inaccessible/absent and not deleted.
 
 The readable-folder migration was **completed and verified on 14 November
 2026**. Its production migration Action, acceptance/preflight/readiness Actions,

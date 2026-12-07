@@ -1,6 +1,6 @@
 # Architecture, codebase and technical contracts
 
-**Reviewed against source on 21 November 2026.** This is the current high-level design map. For precise arguments and validation conditions inspect the referenced Python module and tests; this document is not an API specification.
+**Reviewed against source and active workflows on 7 December 2026.** This is the current high-level design map. For precise arguments and validation conditions inspect the referenced Python module and tests; this document is not an API specification.
 
 ## System at a glance
 
@@ -61,7 +61,7 @@ Local prerequisites: Python, installed requirements, HF login/token with *the mi
 | Local list, conflict, status and catalogue backup | `taiyou_storage/cli.py` | Read-only catalogue operations and local files |
 | Original ZIP download/export | `taiyou_storage/downloads.py` | Retrieves the catalogue-declared original archive paths |
 | Novel ZIP and EPUB parsing, planning and upload | `taiyou_storage/upload.py` | Strong equality, edition ambiguity, Xet-compatible staging and guarded writes |
-| Multi-novel batching and local cover discovery | `taiyou_storage/bulk_batch.py` | Up to 10 novel targets per atomic commit; matches only supplied local `covers/` assets |
+| Multi-novel batching and cover discovery | `taiyou_storage/bulk_batch.py`, `taiyou_storage/embedded_covers.py` | Up to 10 novel targets per atomic commit; validates local `covers/` matches and genuine embedded EPUB/ZIP cover art |
 | Local ZIP duplicate equivalence | `taiyou_storage/local_dedupe.py` | Opt-in verified duplicate skipping; materially different editions block the batch |
 | Cover package parsing, matching and plans | `taiyou_storage/covers.py` | Never creates a novel entry |
 | Cover commit batching and resumption | `taiyou_storage/cover_batches.py` | Separate cover-import transaction; quota/rate-limit handling, per-batch commit |
@@ -80,6 +80,8 @@ Local prerequisites: Python, installed requirements, HF login/token with *the mi
 | Public source-page extraction | `taiyou_storage/metadata_source.py` | Strict allowlist, no chapter crawling or bypass |
 | Research JSON import, approval and batch repair | `taiyou_storage/metadata_batch.py` | Hash/revision-bound candidate approval |
 | Historical genre restoration | `taiyou_storage/genre_repair.py` | Optional and dependent on old artifact evidence |
+| FreeWebNovel title-only maintenance | `taiyou_storage/freewebnovel_titles.py` | First-three-title gate, triggered whole-book audit, strict ZIP/TXT/NCX/XHTML consistency and private per-book backup on apply |
+| Live synthetic acceptance harnesses | `taiyou_storage/disposable_*_acceptance.py` | Historical isolated HF transport evidence; their one-shot workflows and test datasets were retired |
 | Concise local reporting | `taiyou_storage/console_summary.py` | Clear preview, complete, blocked or failed statuses |
 | Restricted public Actions output | `taiyou_storage/github_output.py` | Fixed task/metric allowlist; raw private output stays on ephemeral runner |
 | Historical folder migration | `taiyou_storage/migrate_folders.py`, `taiyou_storage/migrate_production.py`, `scripts/verify_disposable_folder_migration.py` | Retained source/tests for history; one-shot production workflows are retired |
@@ -144,7 +146,7 @@ See [Smart upload](SMART_UPLOAD.md).
 
 ### 2. Covers
 
-Validate a local/retrieved cover archive, image integrity and unique book identity; do not invent novels. Group cover files and catalogue link changes into bounded atomic HF commits, using `cover_batches.py`. A short recoverable 429 may be retried within limits; long/unknown quotas and ambiguous matches stop. Verify and resume from the new revision. During normal novel upload, `bulk_batch.py` can also match **separately supplied local** images from `covers/` and include them in the novel batch. It does **not** yet extract embedded ZIP/OPF-declared EPUB artwork and create a standalone `coverPath` as part of that upload; this remains [open issue #54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54).
+Validate a local/retrieved cover archive, image integrity and unique book identity; do not invent novels. Group cover files and catalogue link changes into bounded atomic HF commits, using `cover_batches.py`. A short recoverable 429 may be retried within limits; long/unknown quotas and ambiguous matches stop. Verify and resume from the new revision. During normal novel upload, `bulk_batch.py` and `embedded_covers.py` can match local `covers/` sidecars or validate real EPUB2/EPUB3 OPF-declared and unambiguous standalone ZIP cover images. They stage the image and `metadata.coverPath` alongside the novel in the **same revision-guarded HF commit**, without replacing an existing linked cover. Implemented in [PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71), closing issue #54.
 
 ### 3. Inspections and local cleanup
 
@@ -154,7 +156,7 @@ Validate a local/retrieved cover archive, image integrity and unique book identi
 
 Audit absent source fields without changing binary objects. Public book-page discovery is conservative; imported research JSON is not automatically source-verified. Bind candidates, reviewed approvals and final plan to ID, exact canonical source URL, content hashes and current dataset revision. Apply only missing allowlisted fields; back up the previous private catalogue. Preserve progress, personal metadata, source fields already present and all EPUB/ZIP/cover files.
 
-The current parser and validator support canonical source publication states `Completed` and `Ongoing` only. `Hiatus` and `Dropped` aliases/canonicalisation remain open [issue #46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46); do not infer them from chapter counts or reading progress.
+The parser and repair validator support `Completed`, `Ongoing`, `Hiatus` and `Dropped` with verified aliases ([PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70), issue #46 closed). Never infer publication status from chapter count or a personal reading-progress field. Unrecognised historical values are preserved.
 
 See [Metadata repair](METADATA_REPAIR.md).
 
@@ -164,10 +166,11 @@ The cloud bridge downloads a **completed consolidated** Novel-Retriever artifact
 
 Remote-first backups copy files into `snapshots/<source-revision>/files/` inside a **separate private HF dataset**, comparing actual remote cryptographic object identities and sizes before writing a private verification receipt at `snapshots/<revision>/verification.json`. Storage-region incompatibility or unavailable identities are a hard stop. Explicit `full-verified` mode transfers/validates file bytes via an ephemeral runner. Neither mode writes to the original source dataset.
 
-## Current implementation gaps
+## Remaining implementation and acceptance limits
 
-- Embedded cover extraction during the regular ZIP/EPUB bulk upload is not implemented; matching local sidecar files in `covers/` is a narrower delivered capability ([#54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54)).
-- Metadata status parsing and validation do not yet support `Hiatus` or `Dropped` ([#46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46)).
+- Verified embedded covers and four-state source publication statuses are implemented; issues #54 and #46 are closed. They are not outstanding engineering gaps.
+- Manual [FreeWebNovel chapter-title repair](FREEWEBNOVEL_CHAPTER_TITLES.md) updates original ZIP chapter index/TXT first line and EPUB TOC/XHTML heading only when the opening-three-title check triggers. It preserves body text, paths, IDs and personal fields, and requires a separate **private per-book backup** before applying.
+- [Synthetic private import](ECOSYSTEM_IMPORT_CONTRACT.md) and [full-verified backup](DISPOSABLE_BACKUP_ACCEPTANCE.md) have successful live acceptance evidence. An actual production novel import, production restore, or authenticated Reader verification is **not established by those tests**.
 - `08_restore_novel.cmd` and `09_delete_novel.cmd` are placeholders. No automatic full restore exists.
 - The historical migration code remains in the repository for traceability and tests; its production Actions are retired and must not be treated as runnable deployment tooling.
 
@@ -179,6 +182,6 @@ Remote-first backups copy files into `snapshots/<source-revision>/files/` inside
 - **Data protection:** validate ZIP entry counts, expanded sizes, paths and image decoding; preserve app-owned fields.
 - **Permissions:** GitHub workflows receive narrowly scoped HF and GitHub credentials only where needed. CI has no production token.
 - **Public observability:** only allowlisted numeric labels, clear run states and small GitHub Step Summary tables. Full raw diagnostics are local or transient, not public artifacts.
-- **Real integration checks:** use a pre-created, synthetic-only **private** disposable HF dataset with repository-specific permissions, no production-token reuse and exact cleanup rules. A mocked test does not prove a live transfer.
+- **Real integration checks:** use a separately authorised, isolated, synthetic-only **private** disposable HF dataset, either pre-created or created uniquely by a test run, with a dedicated fine-grained credential and exact cleanup rules. A mocked test does not prove a live transfer. Historical temporary cleanup deleted nine proven synthetic test datasets, not production; [audit record](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md).
 
 See [operations and deployment](OPERATIONS_AND_DEPLOYMENT.md), [safety](SAFETY_AND_RECOVERY.md), [failures](FAILURES_AND_LESSONS.md), and [agent playbook](AI_AGENT_PLAYBOOK.md).

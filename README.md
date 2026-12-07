@@ -17,7 +17,7 @@ Windows-friendly tools for managing a **private Hugging Face novel library**. Im
 3. Put prepared novel ZIPs in `novels/`.
 4. Double-click **`00_storage_menu.cmd`**, or run **`01_bulk_upload.cmd`** to preview and approve a bulk upload.
 
-The uploader safely skips verified duplicate ZIPs, blocks conflicting editions and preserves existing personal metadata. **Nothing is uploaded until you confirm.**
+The uploader skips verified duplicate ZIPs, blocks conflicting editions, preserves personal metadata and can attach genuine validated EPUB/ZIP embedded covers or uniquely matched local sidecars. Publication status supports `Completed`, `Ongoing`, `Hiatus` and `Dropped`. **Local uploads require confirmation; GitHub cloud imports default to preview only.**
 
 ## Common tools
 
@@ -43,6 +43,7 @@ Run storage maintenance directly from **GitHub Actions** without downloading nov
 - [**HF - Verify remote-first readiness (read only)**](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/workflows/hf-live-readiness.yml): validate access to private source/backup datasets and remote cryptographic identities without downloading or changing novels.
 - [**HF - Back up entire dataset PRIVATELY**](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/workflows/hf-private-backup.yml): default **remote-first** copies source objects to a different private HF dataset and verifies object identities, with **full-verified** as an explicit runner-based fallback.
 - [**HF - Import Novel-Retriever bundle (cloud only)**](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/workflows/hf-cloud-import.yml): use a completed Retriever export workflow run ID, preview verified novel ZIPs, then optionally upload directly to private HF. **No download to your Windows computer.**
+- [**HF - Audit and fix FreeWebNovel chapter title suffixes**](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/workflows/hf-fix-freewebnovel-titles.yml): check the first three chapter titles, audit an affected whole novel and optionally apply title-only corrections after private per-book backups. Default is read-only.
 
 GitHub Actions logs show counts only, never novel titles, private paths or reports. New novel ZIPs stored only on your Windows laptop still need an initial upload; local download/export tools remain available.
 
@@ -55,6 +56,7 @@ GitHub Actions logs show counts only, never novel titles, private paths or repor
 | Inspection, chapter and cover evidence | [Library inspection](docs/LIBRARY_INSPECTION.md) |
 | Backups, cache cleanup and full reset | [Safety and recovery](docs/SAFETY_AND_RECOVERY.md) |
 | Source metadata repair | [Metadata repair guide](docs/METADATA_REPAIR.md) |
+| FreeWebNovel title suffix audit | [Title maintenance](docs/FREEWEBNOVEL_CHAPTER_TITLES.md) |
 | GitHub Actions and credentials | [Actions guide](docs/GITHUB_ACTIONS.md) |
 
 Browse the [**documentation index**](docs/README.md) for migration history, genre repair and release procedures.
@@ -79,6 +81,6 @@ with [AGENTS.md](AGENTS.md), the [AI agent playbook](docs/AI_AGENT_PLAYBOOK.md),
 py -m unittest discover -s tests -v
 ```
 
-CI checks Windows and Linux on Python 3.11/3.12 and audits Python dependencies. It does **not** write to your private dataset. See [CHANGELOG.md](CHANGELOG.md) and [AGENTS.md](AGENTS.md).
+CI checks Windows and Linux on Python 3.11/3.12 and audits Python dependencies. It does **not** write to your private dataset. Contributors should read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [CHANGELOG.md](CHANGELOG.md).
 
 Code is MIT-licensed. Novel texts and cover artwork are not.

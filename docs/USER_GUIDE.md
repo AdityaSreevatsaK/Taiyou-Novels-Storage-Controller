@@ -72,7 +72,7 @@ do not commit private CSV/JSON reports.
 
 ## Repair missing synopsis, genre tags or publication status
 
-The current parser and validator support source publication statuses `Completed` and `Ongoing` only. `Hiatus` and `Dropped` remain open in [issue #46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46); do not enter them until the implementation and Reader contract are updated.
+The current source parser and validator accept `Completed`, `Ongoing`, `Hiatus` and `Dropped`, with verified aliases ([PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70)). This is the **source publication status**, not the Reader's personal reading status. Preserve unknown historical source values.
 
 Use `18_repair_novel_metadata.cmd` to **audit all** novels in the private
 catalogue or **add missing verified fields to one** novel. Option 1 writes a
@@ -140,7 +140,7 @@ For the Retriever comparison, keep a local `Novel-Retriever` checkout next to th
 
 ## Import covers
 
-The normal bulk uploader can also attach uniquely matched local sidecar images from `covers/`. Extracting embedded ZIP/EPUB cover artwork and publishing `coverPath` during that same novel upload remains open in [issue #54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54).
+The normal bulk uploader can attach uniquely matched local sidecar images from `covers/` **or** genuine validated EPUB OPF-declared/standalone ZIP cover artwork, publishing `metadata.coverPath` in the same guarded commit ([PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71)). Existing linked artwork is preserved, and no fallback cover is invented.
 
 When uploading covers, the controller stages the validated images and updated
 `data/library.json` in a temporary **local** directory and passes file paths
@@ -192,6 +192,10 @@ the `reason` column in `reports/cover-upload-plan.csv` before continuing.
 - Short rate-limit delays are bounded; long/unknown Hugging Face 429 quotas stop rather than retrying indefinitely.
 
 Cover display requires compatible `coverPath` handling and private image access in the separate reader app.
+
+## FreeWebNovel title correction on GitHub
+
+The manual [FreeWebNovel chapter-title Action](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/workflows/hf-fix-freewebnovel-titles.yml) checks the **first three** title representations of stored FreeWebNovel books. If any ends with the exact ` | Free Web Novel` suffix, the entire book is audited and title-only changes are proposed across TXT headers, the chapter manifest and EPUB navigation/headings. `apply_changes=false` is the safe default; applying requires a separate private, verified per-book backup and revision guards. Book contents, IDs, covers and personal state are not edited. This does **not** fix future Retriever packages. See [step-by-step safety and recovery](FREEWEBNOVEL_CHAPTER_TITLES.md). No production scan/repair is implied by successful CI.
 
 ## Limits and validation
 

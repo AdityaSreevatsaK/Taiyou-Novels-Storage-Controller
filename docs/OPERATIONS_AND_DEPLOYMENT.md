@@ -1,6 +1,6 @@
 # Operations, deployment and verification
 
-**Current as of 21 November 2026.** The controller is a Python/Windows tool with optional GitHub Actions runners, **not** an always-running deployed service. The separately hosted Reader has its own Cloudflare deployment and is not deployed from this repository.
+**Reviewed as of 7 December 2026.** The controller is a Python/Windows tool with optional GitHub Actions runners, **not** an always-running deployed service. The separately hosted Reader has its own Cloudflare deployment and is not deployed from this repository.
 
 ## Runtime environments
 
@@ -39,6 +39,7 @@ Open the repository **Actions** tab and choose the supported manual workflow on 
 | `hf-cloud-import.yml` | Verify a **completed** Novel-Retriever export, preview, opt-in apply | Runner-staged data and manifest checks, guarded HF write |
 | `hf-upload-covers-artifact.yml` | Preview then opt-in import of verified cover export | Unique matching and bounded cover commits |
 | `hf-restore-genres.yml` | Optional historical missing-source-fields repair | Source proof and additive catalogue change |
+| `hf-fix-freewebnovel-titles.yml` | First three titles gate a whole-book audit; preview default, manual repair | Only exact title suffix; private per-book backup, pinned revision and count-only public output |
 | `release.yml` | Code-only release after successful current `master` CI | No private HF assets or tokens |
 
 See [GitHub Actions guide](GITHUB_ACTIONS.md) for exact workflow input names. **No active GitHub Action may delete the HF repository or clear production data.** The repository-delete operation is forbidden; the remaining local reset clears only the `data/` content tree after a complete verified local backup and typed confirmations. One-shot readable-folder migration and 104-cover recovery workflows have been retired. A similarly named historical YAML path in older docs is **not** an executable option.
@@ -52,7 +53,7 @@ Store credentials only in **Settings > Secrets and variables > Actions**, and on
 - `HF_INSPECTION_READ_TOKEN`: preferred fine-grained **read-only** access to the production private dataset for inspection.
 - `HF_STORAGE_CONTROLLER_TOKEN`: scoped write access to the production private dataset and, for backup/report tasks, the separate private destination. The inspection Action may fall back to it, but do not use broad permissions unnecessarily.
 - `NOVEL_LIBRARY_ACTIONS_TOKEN`: GitHub artifact read permission when cross-repository Novel-Retriever export or cover retrieval requires it.
-- `HF_DISPOSABLE_TEST_TOKEN`: **only** the pre-created private `AdityaSreevatsaK/Taiyou-Readable-Folder-Test` dataset for isolated live HF integration. This token **must not** access production.
+- `HF_DISPOSABLE_TEST_TOKEN`: dedicated **synthetic-only** test credential, historically used by now-retired one-shot acceptance workflows for run-specific *private* datasets. It must **not** be reused for production, or treated as proof that the historical readable-folder test remains accessible. There is **no active disposable-test cleanup workflow**.
 
 Never place secrets into CLI arguments printed by CI, test output, public JSON summaries or Markdown reports. Real reader OAuth, Cloudflare deployment credentials, and other repositories' tokens are outside this controller's ownership.
 
@@ -82,11 +83,15 @@ Never place secrets into CLI arguments printed by CI, test output, public JSON s
 ### Investigate incomplete metadata or missing covers
 
 - Use source-metadata audit/repair or cover audit in read-only mode first.
-- The normal uploader can attach uniquely matched **local sidecar images** from `covers/`; it does not yet extract authentic embedded ZIP/EPUB artwork and publish a standalone `coverPath` in the same upload ([open issue #54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54)).
-- Metadata parser and validator currently support only `Completed` and `Ongoing`; `Hiatus` and `Dropped` are tracked as incomplete work in [issue #46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46).
+- The normal uploader can attach uniquely matched local sidecars or authentic OPF-declared EPUB/standalone ZIP covers in the **same guarded upload**, without replacing existing links ([PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71); issue #54 closed).
+- Source publication statuses now include `Completed`, `Ongoing`, `Hiatus` and `Dropped`, with verified aliases. The Reader's personal reading status remains separate ([PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70); issue #46 closed).
 - Research missing fields from authorised source information pages; review exact unique book ID/source URL before change. A proposed import JSON is not automatically verified.
 - Make only additive changes, with preview hash, private pre-change catalogue backup and current HF revision checks.
 - If the reader does not display data that is present in HF, debug the **Reader's separate** gateway/cache/UI before rewriting storage.
+
+### Repair existing FreeWebNovel chapter titles
+
+Use the manual `hf-fix-freewebnovel-titles.yml` workflow on trusted `master`. Preview is read-only: inspect the first three title surfaces and fully audit any affected FreeWebNovel book. Apply is a **separate opt-in** backed by independently verified private per-book originals and `parent_commit` guards; it does not change chapter prose, personal state, or future Retriever downloads. No production title scan or repair is evidenced by code-only CI. See the [FreeWebNovel guide](FREEWEBNOVEL_CHAPTER_TITLES.md).
 
 ### Clear local inspection downloads
 
