@@ -1,6 +1,6 @@
 # Project vision, evolution and design decisions
 
-**Last reviewed:** 21 November 2026. **Repository:** AdityaSreevatsaK/Taiyou-Novels-Storage-Controller. **Status:** living product context with dated historical evidence. The source code, current tests and deployed reader contract take precedence over historical plans.
+**Last reviewed:** 7 December 2026. **Repository:** AdityaSreevatsaK/Taiyou-Novels-Storage-Controller. **Status:** living product context with dated historical evidence. The source code, current tests and deployed reader contract take precedence over historical plans.
 
 ## Original vision
 
@@ -34,7 +34,10 @@ The initial product idea evolved from a simple bulk uploader into a storage main
 | 20-21 November | Uploading many completed downloads through a local machine was inefficient | Introduce cloud-only import of verified completed Novel-Retriever export artifacts, bounded resumable uploads, read-only cloud readiness and remote-first private HF snapshots with cryptographic object verification |
 | 21 November | Matching sidecar images and repeated single-novel commits were inefficient | Add multi-novel atomic batches and automatic discovery of uniquely matched local `covers/` images; embedded ZIP/EPUB cover extraction remains a separate open requirement |
 | 21 November | Uploading and inspection output was too verbose | Standardise START/summary/END output for Windows commands, fixed numeric allowlists and GitHub Step Summary tables; preserve detailed private diagnostics and safety prompts |
-| 21 November | Hundreds of log lines obscured outcomes and risked leaking private details | Standardise START/summary/END output for Windows commands, fixed numeric allowlists and GitHub Step Summary tables; preserve detailed private diagnostics and safety prompts |
+| 26 November | Recurring missing covers and incomplete publication status vocabulary | Implement source-proven EPUB/ZIP embedded cover selection in atomic bulk uploads ([PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71)) and canonical `Completed/Ongoing/Hiatus/Dropped` source status handling ([PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70)); issues #54/#46 closed |
+| 26 November | Need stronger Retriever → Controller import evidence | Add producer-shaped manifest/offline handoff tests and private live synthetic import of three books plus one cover ([run #45836547414](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45836547414)); separate successful synthetic full-verified backup does not mean production was backed up |
+| 6 December | FreeWebNovel chapter titles carried a trailing site label | Add preview-first private-backed whole-book title-only correction to stored ZIP chapter index/TXT and EPUB navigation/XHTML ([PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74)); source extraction fixes belong to Retriever |
+| 7 December | Multiple private datasets from disposable acceptance remained | Identify exact run-specific synthetic datasets, remove nine after verified provenance and independent payload/manifest checks, and retire all temporary cleanup Actions; retain production/backup datasets and historical audit evidence ([cleanup record](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md)) |
 
 The November migration audit is recorded in [post-migration verification](POST_MIGRATION_VERIFICATION_2026-11-14.md); the test dataset boundaries are in [cross-repository acceptance history](CROSS_REPO_READABLE_FOLDER_ACCEPTANCE.md). Historical novel and cover counts describe specific snapshots, **not the current live catalogue size**.
 
@@ -64,7 +67,7 @@ Earlier exploratory designs considered abstract storage adapters and a generic f
 - **Backups:** independent private HF destination, normally `AdityaSreevatsaK/Taiyous-Novels-Backup`, and local backup files for a full reset.
 - **Manga:** a separate Manga Storage Controller follows some analogous conventions; manga schema and page manifests **must not** be applied to novel `version: 1, books: [...]` data.
 
-The controller currently has two explicitly tracked incomplete requirements: embedded cover extraction into `coverPath` during normal bulk upload ([issue #54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54)), and canonical `Hiatus` / `Dropped` source publication statuses ([issue #46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46)). See [the dated state ledger](PROJECT_STATE.md), and refresh the issue status before implementation.
+Both formerly tracked requirements are now completed: ZIP/EPUB embedded-cover handling ([#54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54), closed) and the four canonical publication statuses ([#46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46), closed). The current boundary is **cross-repository and production acceptance**, not missing Controller code. See the [roadmap](ROADMAP.md) and [dated ledger](PROJECT_STATE.md).
 
 A cross-repository change is not complete when its local tests pass. Validate both producer and consumer contracts, including reader paths, metadata fields and permissions.
 
