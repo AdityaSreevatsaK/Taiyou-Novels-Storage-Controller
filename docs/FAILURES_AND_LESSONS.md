@@ -1,6 +1,6 @@
 # Failure register, root causes and lessons learnt
 
-**Reviewed:** 21 November 2026. Historical incidents are not necessarily open defects. This is a learning and regression guide, not a claim that the live dataset currently has the named failures. Evidence ranges from committed fixes and CI tests to operator-reported symptoms; do not conflate them.
+**Reviewed:** 7 December 2026. Historical incidents are not necessarily open defects. This is a learning and regression guide, not a claim that the live dataset currently has the named failures. Evidence ranges from committed fixes and CI tests to operator-reported symptoms; do not conflate them.
 
 ## Incidents and the regression rules they created
 
@@ -37,14 +37,15 @@ The production-readiness and adversarial-failure reviews highlighted inconsisten
 
 For user-facing operating instructions, read [Safety and recovery](SAFETY_AND_RECOVERY.md). For code-level failure sequences, the older [historical agent handbook](archive/AGENTS_PRE_2026-11-21.md) has more detailed cases but may contain obsolete workflow names and pre-migration paths.
 
-## Current tracked implementation gaps (checked 21 November 2026)
+## Resolved and historical findings, verified 7 December 2026
 
-These are open issues, not completed fixes:
+- The formerly open [embedded-cover requirement #54](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54) was fixed in [PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71). Cover provenance must still be verified; missing or ambiguous artwork must not be guessed or overwrite existing links.
+- The formerly open [publication-state requirement #46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46) was fixed in [PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70). Source `Hiatus`/`Dropped` do not mean personal reading progress.
+- Earlier missing master/repository guards in selected HF workflow YAMLs were repaired and are covered by `tests/test_github_workflow_cleanup.py`. The **current** inventory has ten production/maintenance workflows, all gated; temporary acceptance/deletion Actions have been removed.
+- A remote-first live synthetic test found HF LFS objects without Xet hashes; the controller fails closed rather than certifying unsupported copy. Explicit full-verified synthetic backup succeeded ([#45436984800](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45436984800)).
+- The first synthetic dataset cleanup blocked four legitimate test destinations because the verifier had overlooked a copied `.gitattributes` object; strict follow-up checked each archived fixture and its manifest, allowing only ZIP entry timestamp variation. All nine synthetic datasets were then deleted ([audit record](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md)). Protected production sources and backups were never targets. The readable-folder test dataset remained inaccessible/absent and was **not** deleted.
 
-- [#54: embedded cover extraction](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/54): normal upload can attach separately supplied local cover files, but does not yet extract authentic artwork from the novel ZIP/OPF-declared EPUB and publish `coverPath` in the same transaction.
-- [#46: Hiatus / Dropped publication statuses](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46): source parser and metadata patch validator currently support `Completed` and `Ongoing` only. Do not infer a status or alter a real book from issue text alone.
-
-A separate workflow hardening gap was identified during this audit: three manual private-HF workflows lacked a repository/master job guard and disabled checkout credential persistence; they already shared the controller concurrency group. This change adds the missing branch guard, disables persisted checkout credentials and adds a workflow regression test. Verify the actual merged YAML and passing CI before relying on them.
+**Current limitations:** production import/backups/restoration have **not** been established by those synthetic runs; `08_restore_novel.cmd` and `09_delete_novel.cmd` are still placeholders and full automatic restore is not implemented.
 
 ## Failure response protocol for future agents
 
@@ -52,7 +53,7 @@ A separate workflow hardening gap was identified during this audit: three manual
 2. **Stop new writes:** do not run a broad reset to fix a partial upload, missing cover, stale catalogue or UI problem.
 3. **Preserve evidence privately:** note non-secret command flags, a sanitised error class, count-based outcome, local report path and known remote revision.
 4. **Check state at a pinned revision:** inspect catalogue/paths and known commit receipts before planning a rerun; separate reader-only symptoms from HF storage faults.
-5. **Reproduce safely:** use fake HF clients and hostile synthetic ZIPs; if real transport semantics matter, use a disposable pre-created private dataset and a dedicated fine-grained test token.
+5. **Reproduce safely:** use fake HF clients and hostile synthetic ZIPs; if real transport semantics matter, use an independently authorised pre-created or uniquely run-specific private synthetic dataset and a dedicated fine-grained test token.
 6. **Repair minimally:** select only affected records/blobs, retain stable IDs and personal metadata; use current plan plus parent revision check.
 7. **Protect recovery:** verify backup availability and content hashes before any destructive operation. A snapshot receipt is *not* proof that the original EPUB is semantically healthy.
 8. **Test failure injection:** partial batch success, retryable/nonretryable HF errors, unexpected remote revision, renamed titles and missing/corrupted artifacts.
