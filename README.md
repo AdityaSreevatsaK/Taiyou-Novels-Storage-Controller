@@ -61,6 +61,8 @@ GitHub Actions logs show counts only, never novel titles, private paths or repor
 
 Browse the [**documentation index**](docs/README.md) for migration history, genre repair and release procedures.
 
+The [dated project state](docs/PROJECT_STATE.md) distinguishes code, synthetic acceptance, production repair and independent verification. FreeWebNovel title cleanup was applied successfully on 20 December 2026; see the [maintenance evidence](docs/FREEWEBNOVEL_CHAPTER_TITLES.md#production-evidence-20-december-2026).
+
 ## Output and reports
 
 Windows commands now show a short start, numeric summary, and clear end status. GitHub Actions publish a counts-only Markdown summary, keeping detailed private logs off the public workflow console. See [Output conventions](docs/OUTPUT_CONVENTIONS.md).

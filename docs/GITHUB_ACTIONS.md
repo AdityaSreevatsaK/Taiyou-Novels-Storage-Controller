@@ -108,7 +108,7 @@ ZIP's chapter manifest/TXT and EPUB NCX/XHTML chapter titles.
 The preview is read-only; the separate apply requires a verified
 per-book private backup and revision-guarded source commit. Ordinary
 CI never accesses private novel data. Only numeric counts are printed.
-See [full instructions and recovery boundaries](FREEWEBNOVEL_CHAPTER_TITLES.md).
+See [full instructions, production evidence and recovery boundaries](FREEWEBNOVEL_CHAPTER_TITLES.md). The 20 December repair completed successfully; the follow-up was opening-title screening, not an exhaustive audit.
 
 ## Cloud-only novel import from Novel-Retriever
 

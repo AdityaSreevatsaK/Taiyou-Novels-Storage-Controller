@@ -47,6 +47,10 @@ For user-facing operating instructions, read [Safety and recovery](SAFETY_AND_RE
 
 **Current limitations:** production import/backups/restoration have **not** been established by those synthetic runs; `08_restore_novel.cmd` and `09_delete_novel.cmd` are still placeholders and full automatic restore is not implemented.
 
+## 20 December title maintenance observation
+
+The production title repair succeeded in about 22 minutes, but buffered count-only output made intermediate progress invisible. Do not infer a stalled run from silence, or retry while an apply is still active. Preserve privacy and atomic per-book writes; add safe aggregate progress and optional exhaustive verification as future improvements, not as delivered features. See [verified operation](FREEWEBNOVEL_CHAPTER_TITLES.md#production-evidence-20-december-2026).
+
 ## Failure response protocol for future agents
 
 1. **Classify first:** read-only observation, preview failure, validation failure, ambiguous identity, partial commit, uncertain commit or actual confirmed data corruption.

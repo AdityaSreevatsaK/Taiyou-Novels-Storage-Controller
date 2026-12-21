@@ -6,11 +6,13 @@ versioned releases.
 
 ## Unreleased
 
+- 21 December documentation refresh: record verified production title repairs, Reader repository rename, retained workflow boundaries and standing coordination responsibility; no runtime or release version changes.
+
 ### December 2026 documentation and workflow verification
 
 - Reconcile README, contributor/AI-agent instructions, architecture, roadmap, user and operator guides, historical state and navigation with actual `master` code, closed issues and active Actions.
 - Publish `CONTRIBUTING.md` and automate detection of obsolete "open issue #54/#46" and retired-workflow claims in current documentation.
-- [PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74): manual GitHub FreeWebNovel title-suffix audit and optional private-backed repair; chapter manifest, TXT title line, EPUB TOC and XHTML headings, preserving chapter prose and personal fields. **Production repair has not been confirmed.**
+- [PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74): manual GitHub FreeWebNovel title-suffix audit and optional private-backed repair; chapter manifest, TXT title line, EPUB TOC and XHTML headings, preserving chapter prose and personal fields. Production repair and read-only follow-up screening succeeded on 20 December 2026; see [the verified operation record](docs/FREEWEBNOVEL_CHAPTER_TITLES.md#production-evidence-20-december-2026).
 - Patch pinned `filelock` after the dependency-audit advisory; do not suppress vulnerability checks.
 - [Cleanup PRs #76–#84](docs/HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md): identify, independently verify and delete **nine private synthetic acceptance datasets** (four backup sources, four backup destinations, one import). Retire all destructive one-shot test Actions and helper scripts. Production novels, manga and private backups were not removed. Older readable-folder test remains inaccessible/absent.
 

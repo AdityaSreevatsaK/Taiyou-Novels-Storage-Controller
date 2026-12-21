@@ -35,13 +35,15 @@ When a real HF transport property cannot be validated with fakes, use a **separa
 
 See [release procedure](docs/RELEASING.md) for code-only releases. Do not bump `VERSION`, publish a release, trigger a production HF operation or deploy the separate Reader merely because a documentation PR merged.
 
+After material changes, follow the standing coordination responsibility in [AGENTS.md](AGENTS.md#standing-coordination-responsibility); do not copy private coordination records into public PRs.
+
 ## Safety and project boundaries
 
 | Domain | Owner |
 | --- | --- |
 | Novel downloads and future FreeWebNovel extraction fixes | [Novel-Retriever](https://github.com/RichardDaffern/Novel-Retriever) |
 | Private ZIP/EPUB storage, metadata, covers, inspection, verified backup, title maintenance | This Controller |
-| Hugging Face OAuth, reading experience, personal shelf state and Cloudflare deployment | [Taiyous-Personal-Library](https://github.com/AdityaSreevatsaK/Taiyous-Personal-Library) |
+| Hugging Face OAuth, reading experience, personal shelf state and Cloudflare deployment | [Taiyous-Novel-Library](https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library) |
 
 The `08_restore_novel.cmd` and `09_delete_novel.cmd` tools are placeholders, and there is no automatic whole-library restore. The guarded local `11_clear_hf_data.cmd` content reset is **not** repository deletion. Live synthetic acceptance, backups and maintenance Actions must always be distinguished from confirmed production application.
 

@@ -47,11 +47,11 @@ collections, comments or private personal-state records.
 
 Source publication state is distinct from reading progress. The canonical
 values are `Completed`, `Ongoing`, `Hiatus`, `Dropped`, aligned to
-`Taiyous-Personal-Library/src/lib/publication-status.ts`. The Controller
+`Taiyous-Novel-Library/src/lib/publication-status.ts`. The Controller
 normalises verified aliases only on new source metadata proposals.
 Unrecognised historical status strings remain untouched.
 
-## Reader: `AdityaSreevatsaK/Taiyous-Personal-Library`
+## Reader: `AdityaSreevatsaK/Taiyous-Novel-Library`
 
 The Reader consumes the private HF dataset via its authenticated gateway,
 not Controller GitHub Actions artefacts. Its Cloudflare deployment, login,
