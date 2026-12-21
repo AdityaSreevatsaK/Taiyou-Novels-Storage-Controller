@@ -5,6 +5,10 @@
 > **This is a dated snapshot, not a live status API.** Latest review baseline: remote `master` `512e95f9f36b346100aae940ee531e1070c20f59` on **21 December 2026**, with only `master` observed before this documentation branch, no open PRs/issues, ten active workflow files, [five successful master CI jobs #47761867030](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47761867030) and [successful scheduled dependency audit #50794806262](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50794806262). Latest published code release observed: `v0.1.0`; no standalone hosted Controller service. Earlier 7 December review baseline was `b365f03aa1452d7d5354d1277782067a43ce609d`. The original 21 November baseline (`a40c01173df425aa94c445e7e221fd61f8e7fb34`) and intermediate dated sections below are **historical** and may be superseded. Always refresh [AGENTS.md](../AGENTS.md) and [AI agent playbook](AI_AGENT_PLAYBOOK.md) before substantial work.
 
 
+## Actions housekeeping baseline, 21 December 2026
+
+At master `0321123673c9bc76b5932455b54cf88635fa3ddd` ([CI #50869051846](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50869051846)), ten active workflow files, 461 historical runs and zero listed Actions artefacts were observed. No configured Actions cache; live cache inventory and administrative retention settings unknown. See [housekeeping and retention](GITHUB_ACTIONS.md#actions-housekeeping-and-retention) for evidence preservation, PR-only supersession and zero-cost policy. No historical runs, private data or release assets deleted by this review.
+
 ## Current verified capabilities at 21 December 2026
 
 - **Implemented:** EPUB/ZIP genuine embedded-cover selection and same-commit `metadata.coverPath` when no stronger local sidecar or existing link exists ([PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71), issue #54 closed).

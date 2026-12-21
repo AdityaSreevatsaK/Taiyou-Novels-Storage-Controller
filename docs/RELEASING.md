@@ -14,7 +14,7 @@ To propose a new release:
    release publisher checks it is still the current `master`, creates an
    **annotated Git tag**, and publishes a GitHub Release with the note file.
 
-The publisher is idempotent: it will never force-move an existing tag or
+The publisher checks out only the verified SHA at depth 1; remote refs are queried explicitly, so complete history is unnecessary. The publisher is idempotent: it will never force-move an existing tag or
 replace an existing release. If the workflow fails after creating a tag,
 review the failure and re-run a successful CI workflow after correcting it.
 

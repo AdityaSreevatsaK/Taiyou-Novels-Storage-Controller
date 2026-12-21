@@ -1,6 +1,6 @@
 # AGENTS.md: Taiyou Novels Storage Controller
 
-**Last reviewed:** 7 December 2026 (remote `master` baseline `b365f03aa1452d7d5354d1277782067a43ce609d`; revalidate before use). **Repository:** `AdityaSreevatsaK/Taiyou-Novels-Storage-Controller`. **Primary branch:** `master`. **Purpose:** dependable Windows-first management of a **PRIVATE** Hugging Face novel dataset, with guarded local operations and limited manual GitHub Actions.
+**Last reviewed:** 21 December 2026 (remote `master` baseline `0321123673c9bc76b5932455b54cf88635fa3ddd`; revalidate before use). **Repository:** `AdityaSreevatsaK/Taiyou-Novels-Storage-Controller`. **Primary branch:** `master`. **Purpose:** dependable Windows-first management of a **PRIVATE** Hugging Face novel dataset, with guarded local operations and limited manual GitHub Actions.
 
 > This file is the **current agent entry point**, not a substitute for reading code/tests. The former detailed handbook is preserved at [docs/archive/AGENTS_PRE_2026-11-21.md](docs/archive/AGENTS_PRE_2026-11-21.md) for history. It contains some obsolete features and paths; **do not** execute old workflow procedures based on that archive.
 
@@ -120,6 +120,10 @@ See the full [AI Agent Playbook](docs/AI_AGENT_PLAYBOOK.md) for investigative, i
 - Source title maintenance is explicit and manual: [FreeWebNovel title suffix correction](docs/FREEWEBNOVEL_CHAPTER_TITLES.md). The default preview is read-only; apply requires private independently verified per-book backups and source parent-revision checks. The 20 December production repair and post-repair screening are verified in the linked guide; exhaustive independent re-audit and Reader acceptance are not.
 - Live synthetic tests proved private full-verified backup and a three-novel cloud import, **not** production backup/import or Reader visibility. One-off synthetic datasets and temporary deletion Actions were retired after 9 byte/provenance-verified dataset removals (7 December 2026). The inaccessible/absent `Taiyou-Readable-Folder-Test` was not removed. See [the dated cleanup record](docs/HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md).
 - A synthetic/CI test pass is not a real production HF write validation, and a code merge is not a live dataset update.
+
+## Standing Actions housekeeping and zero-cost policy
+
+Before material work and at handover, review live workflow files, paginated run and artefact inventories, caches and retention settings where authorised. Record actual counts/bytes, verified deletions, protected evidence, and any inaccessible endpoints; unknown is not zero. Prefer no uploads or persistent caches. Where a new non-sensitive artefact is justified, use 1 day for routine CI, 7 days for diagnostics or deployment handoffs, and longer only with a documented recovery/consumer requirement. Never publish private novel content or reports. Preserve required checks, security schedules, release tags and recovery/incident evidence; retire only confirmed obsolete workflow definitions and runs after checking references and active consumers. Never cancel in-flight private HF writes. No paid runners, storage purchases, extra credentials or recurring cleanup jobs without a demonstrated need and owner authority. Follow the [Actions housekeeping runbook](docs/GITHUB_ACTIONS.md#actions-housekeeping-and-retention) and standing coordination requirement.
 
 ## Standing coordination responsibility
 

@@ -11,6 +11,12 @@ on:
 permissions:
   contents: read
 
+# Supersede only earlier validation of the same PR. Keep master/release,
+# scheduled dependency audits and manually requested CI independent.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     if: github.event_name != 'schedule'

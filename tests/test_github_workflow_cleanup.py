@@ -78,6 +78,34 @@ class GitHubWorkflowCleanupTests(unittest.TestCase):
         self.assertNotIn("contents: write", yml)
         self.assertNotIn("push:", yml)
 
+    def test_workflows_do_not_upload_or_cache_by_default(self):
+        for path in WORKFLOWS.glob("*.yml"):
+            yml = path.read_text(encoding="utf-8")
+            with self.subTest(workflow=path.name):
+                self.assertNotIn("actions/upload-artifact", yml)
+                self.assertNotIn("actions/cache", yml)
+                self.assertNotRegex(yml, r"(?m)^\\s+cache\\s*:")
+
+    def test_ci_only_supersedes_same_pull_request(self):
+        yml = (WORKFLOWS / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.pull_request.number", yml)
+        self.assertIn("format('run-{0}', github.run_id)", yml)
+        self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", yml)
+        self.assertIn("branches: [master]", yml)
+        self.assertIn("workflow_dispatch:", yml)
+        self.assertIn("schedule:", yml)
+        self.assertIn("os: [ubuntu-latest, windows-latest]", yml)
+        self.assertIn("python-version: ['3.11', '3.12']", yml)
+
+    def test_release_keeps_exact_sha_and_remote_tag_guards(self):
+        yml = (WORKFLOWS / "release.yml").read_text(encoding="utf-8")
+        self.assertIn("fetch-depth: 1", yml)
+        self.assertIn("ref: ${{ github.event.workflow_run.head_sha }}", yml)
+        self.assertIn("git ls-remote origin refs/heads/master", yml)
+        self.assertIn("git ls-remote --tags origin", yml)
+        self.assertIn("refusing to move it", yml)
+        self.assertIn("cancel-in-progress: false", yml)
+
     def test_offline_ci_does_not_access_private_hf(self):
         yml = (WORKFLOWS / "ci.yml").read_text(encoding="utf-8")
         self.assertIn("unittest discover", yml)
