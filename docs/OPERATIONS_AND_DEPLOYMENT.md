@@ -91,7 +91,7 @@ Never place secrets into CLI arguments printed by CI, test output, public JSON s
 
 ### Repair existing FreeWebNovel chapter titles
 
-Use the manual `hf-fix-freewebnovel-titles.yml` workflow on trusted `master`. Preview is read-only: inspect the first three title surfaces and fully audit any affected FreeWebNovel book. Apply is a **separate opt-in** backed by independently verified private per-book originals and `parent_commit` guards; it does not change chapter prose, personal state, or future Retriever downloads. No production title scan or repair is evidenced by code-only CI. See the [FreeWebNovel guide](FREEWEBNOVEL_CHAPTER_TITLES.md).
+Use the manual `hf-fix-freewebnovel-titles.yml` workflow on trusted `master`. Preview is read-only: inspect the first three title surfaces and fully audit any affected FreeWebNovel book. Apply is a **separate opt-in** backed by independently verified private per-book originals and `parent_commit` guards; it does not change chapter prose, personal state, or future Retriever downloads. Code-only CI cannot establish production writes. The 20 December apply and follow-up screening were independently observed in GitHub run logs; see the [FreeWebNovel guide](FREEWEBNOVEL_CHAPTER_TITLES.md#production-evidence-20-december-2026) for exact evidence and limits.
 
 ### Clear local inspection downloads
 

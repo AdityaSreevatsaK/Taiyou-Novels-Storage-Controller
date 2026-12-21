@@ -65,6 +65,16 @@ class CurrentDocumentationConsistencyTests(unittest.TestCase):
         self.assertIn("FREEWEBNOVEL_CHAPTER_TITLES.md", readme)
         self.assertIn("FREEWEBNOVEL_CHAPTER_TITLES.md", agent)
 
+    def test_production_title_repair_evidence_and_coordination(self):
+        guide = (ROOT / "docs/FREEWEBNOVEL_CHAPTER_TITLES.md").read_text(encoding="utf8")
+        state = (ROOT / "docs/PROJECT_STATE.md").read_text(encoding="utf8")
+        agent = (ROOT / "AGENTS.md").read_text(encoding="utf8")
+        for run in ("50591490519", "50591698286", "50593794946"):
+            self.assertIn(run, guide)
+            self.assertIn(run, state)
+        self.assertIn("not an independent exhaustive", guide)
+        self.assertIn("Standing coordination responsibility", agent)
+
     def test_documented_cleanup_does_not_claim_remaining_test_was_deleted(self):
         retirement = (ROOT / "docs/HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md"
                       ).read_text(encoding="utf8")

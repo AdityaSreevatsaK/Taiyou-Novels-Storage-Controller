@@ -1,6 +1,6 @@
 # Roadmap and engineering priorities
 
-**Reviewed 7 December 2026** against Controller `master` `b365f03aa1452d7d5354d1277782067a43ce609d`, repository issues, workflow inventory and relevant tests. This is a planning document, **not authorisation for production HF mutation**. Recheck live GitHub state and the separate Reader/Retriever contracts for any future work.
+**Reviewed 21 December 2026** against Controller `master` `512e95f9f36b346100aae940ee531e1070c20f59`, repository issues, workflow inventory and relevant tests. This is a planning document, **not authorisation for production HF mutation**. Recheck live GitHub state and the separate Reader/Retriever contracts for any future work.
 
 ## Delivered and verified in code
 
@@ -9,7 +9,7 @@
 - Source metadata discovery, reviewed additive metadata repair, historical genre restoration and canonical `Completed`, `Ongoing`, `Hiatus`, `Dropped` publication statuses. [PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70) closed [issue #46](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/issues/46). **Reading status and publication status are different.**
 - Quick/manifest/deep inspection with chapter and cover evidence, source-revision pinning, ignored private reports, bounded caches and opt-in local inspection-cache cleanup.
 - Manual cloud import of completed Novel-Retriever bundles with manifest SHA-256 checks. Manual private `remote-first` or explicitly chosen `full-verified` backups, read-only readiness and private reporting.
-- Manual [FreeWebNovel title repair](FREEWEBNOVEL_CHAPTER_TITLES.md) scans the first three titles, audits each triggered whole novel and updates only chapter title representations after explicit opt-in and private per-book backups. [PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74); it does **not** fix future Retriever downloads or claim that production novels were already repaired.
+- Manual [FreeWebNovel title repair](FREEWEBNOVEL_CHAPTER_TITLES.md) scans the first three titles, audits each triggered whole novel and updates only chapter title representations after explicit opt-in and private per-book backups. [PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74); production apply and follow-up screening were verified on 20 December, but this does **not** fix future Retriever downloads or establish exhaustive post-write verification. See the linked maintenance guide.
 - Python 3.11/3.12 CI on Windows and Linux, dependency vulnerability audit, privacy-filtered GitHub logs and Windows START/counts/END summaries.
 
 **Evidence boundaries:** [synthetic cloud import #45836547414](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45836547414) imported three synthetic books and one cover to a private disposable dataset with independent read-back and idempotent replay. [Synthetic full-verified backup #45436984800](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45436984800) verified private snapshot recovery bytes. The 7 December [cleanup record](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md) confirms deletion of nine synthetic test datasets, **not production data**. Code/CI and synthetic tests are not proof of a live production import, backup restore or successful cross-device Reader display.
@@ -25,6 +25,7 @@
 | P1 | Continue documentation and workflow hygiene | Link checks, dated state refresh, no orphaned temporary Actions, accurate source/CI evidence | Ongoing maintenance |
 | P2 | Rehearse *read-only* recoverability of current production backup | Separate explicit authorisation, pinned SHA, independent byte/hash verification and isolated restoration destination, never a production overwrite | Not automatically implemented |
 | P2 | Evaluate safe single-novel restore/delete designs | Per-book identity, backup, consent, revision conflict and personal-state impact; no broad destructive shortcuts | **Not implemented**; `08_restore_novel.cmd` and `09_delete_novel.cmd` remain placeholders |
+| P2 | Improve title-repair progress and optional exhaustive read-only verification | Count-only intermediate progress, no private identifiers; audit later chapters independently; preserve preview, private backups and sequential revision guards | Planned, not implemented |
 | P2 | Optimise larger-catalogue inspection and caching | Instrument measured memory, disk, Xet, API limits; preserve quick/manifest/deep evidence distinctions | Continuous improvement |
 | P3 | Consider optional scheduling only when requested | Least-privilege credentials, opt-in previews and no unattended production writes | Idea, not implemented |
 

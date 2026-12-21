@@ -1,6 +1,6 @@
 # Architecture, codebase and technical contracts
 
-**Reviewed against source and active workflows on 7 December 2026.** This is the current high-level design map. For precise arguments and validation conditions inspect the referenced Python module and tests; this document is not an API specification.
+**Reviewed against source and active workflows on 21 December 2026.** This is the current high-level design map. For precise arguments and validation conditions inspect the referenced Python module and tests; this document is not an API specification.
 
 ## System at a glance
 
@@ -20,7 +20,7 @@ Approved local ZIPs/covers         Novel-Retriever completed export
                   data/novels/<book folder>/*
                             |
                Separate Cloudflare/HF reader
-              Taiyous-Personal-Library (not here)
+              Taiyous-Novel-Library (not here)
 
   Separate PRIVATE HF backup dataset <--- remote-first/full backup
   Local ignored reports/cache       <--- inspections and diagnostics

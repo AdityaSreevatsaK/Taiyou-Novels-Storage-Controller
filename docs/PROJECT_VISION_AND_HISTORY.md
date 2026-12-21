@@ -41,6 +41,8 @@ The initial product idea evolved from a simple bulk uploader into a storage main
 
 The November migration audit is recorded in [post-migration verification](POST_MIGRATION_VERIFICATION_2026-11-14.md); the test dataset boundaries are in [cross-repository acceptance history](CROSS_REPO_READABLE_FOLDER_ACCEPTANCE.md). Historical novel and cover counts describe specific snapshots, **not the current live catalogue size**.
 
+20 December 2026: the preview-first FreeWebNovel production repair succeeded, followed by clean opening-title screening. See [production evidence and limitations](FREEWEBNOVEL_CHAPTER_TITLES.md#production-evidence-20-december-2026). The Reader repository rename changes navigation/coordination, not stored book identities.
+
 ## Brainstorms, alternatives and trade-offs
 
 | Choice | Alternatives discussed or encountered | Why the accepted approach matters |
@@ -63,7 +65,7 @@ Earlier exploratory designs considered abstract storage adapters and a generic f
 
 - **Source acquisition:** [RichardDaffern/Novel-Retriever](https://github.com/RichardDaffern/Novel-Retriever), formerly Novel_Library, prepares files and completed export bundles. This controller does **not** scrape chapters or circumvent source access.
 - **Storage authority:** private HF dataset `AdityaSreevatsaK/Taiyous-Novels`.
-- **Reader and UI:** [Taiyous-Personal-Library](https://github.com/AdityaSreevatsaK/Taiyous-Personal-Library), deployed separately through Cloudflare Pages/Functions with HF OAuth. The controller does not own themes, reading progress UX, shelf filters or reader API fan-out.
+- **Reader and UI:** [Taiyous-Novel-Library](https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library), deployed separately through Cloudflare Pages/Functions with HF OAuth. The controller does not own themes, reading progress UX, shelf filters or reader API fan-out.
 - **Backups:** independent private HF destination, normally `AdityaSreevatsaK/Taiyous-Novels-Backup`, and local backup files for a full reset.
 - **Manga:** a separate Manga Storage Controller follows some analogous conventions; manga schema and page manifests **must not** be applied to novel `version: 1, books: [...]` data.
 

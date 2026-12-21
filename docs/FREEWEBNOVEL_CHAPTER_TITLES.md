@@ -84,3 +84,9 @@ Other EPUB layouts fail closed rather than risking chapter corruption.
 The feature is independently tested in offline CI using only synthetic
 novels and a simulated private HF dataset. Passing code CI does not
 mean an existing production novel has already been scanned or repaired.
+
+## Production evidence, 20 December 2026
+
+On 20 December 2026, production preview [#50591490519](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50591490519) screened all 36 eligible FreeWebNovel novels and fully audited 28,393 chapter titles, identifying 28,347 corrections and zero blocked novels. Authorised apply [#50591698286](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50591698286) completed 36 repairs with 36 independently hash-verified private per-book backups, zero blocked novels and successful CI job conclusion. The read-only post-repair preview [#50593794946](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50593794946) screened 36 novels, triggered zero and reported zero corrections/blocked novels. It audited zero full chapter sets because no opening-three-title trigger remained; this is not an independent exhaustive post-write audit or authenticated Reader acceptance. Counts are dated, not a live catalogue inventory.
+
+Apply took approximately 22 minutes. `github_output.py` captures child output until completion; the script prepares all candidates before writes, then verifies and commits each book sequentially. An in-progress step without output is not evidence of a stall. If apply fails, previously committed books remain; run preview against the new source revision before retrying. Future improvements (not implemented): privacy-safe progress counts and an optional exhaustive read-only audit.

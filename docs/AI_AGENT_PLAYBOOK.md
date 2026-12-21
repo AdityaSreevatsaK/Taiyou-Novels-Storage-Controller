@@ -153,6 +153,8 @@ py -m unittest discover -s tests -q
 - Do not assume a Reader UI failure means a storage write failed.
 - No implicit cross-repository deployment, scraping, app routing or OAuth changes from this repository.
 
+Before closing a material task, follow the [standing coordination responsibility](../AGENTS.md#standing-coordination-responsibility). Record the separate reviewed coordination PR and its validation or a specific access blocker; never imply private coordination authority or HF write permission from a documentation task.
+
 ## Session handover template
 
 For tasks that require continuity across AI agent sessions, leave a **concise, verifiable** record in the issue/PR or repository doc where appropriate. Never commit private raw reports.

@@ -2,17 +2,23 @@
 
 **Purpose:** a compact evidence-backed snapshot for agents and maintainers starting without prior conversation context.
 
-> **This is a dated snapshot, not a live status API.** Latest documentation audit: remote `master` `b365f03aa1452d7d5354d1277782067a43ce609d` on **7 December 2026**, with no open PRs/issues, ten active workflows and successful [master CI #47696878869](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47696878869). The original 21 November baseline (`a40c01173df425aa94c445e7e221fd61f8e7fb34`) and intermediate dated sections below are **historical** and may be superseded. Always refresh [AGENTS.md](../AGENTS.md) and [AI agent playbook](AI_AGENT_PLAYBOOK.md) before substantial work.
+> **This is a dated snapshot, not a live status API.** Latest review baseline: remote `master` `512e95f9f36b346100aae940ee531e1070c20f59` on **21 December 2026**, with only `master` observed before this documentation branch, no open PRs/issues, ten active workflow files, [five successful master CI jobs #47761867030](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/47761867030) and [successful scheduled dependency audit #50794806262](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50794806262). Latest published code release observed: `v0.1.0`; no standalone hosted Controller service. Earlier 7 December review baseline was `b365f03aa1452d7d5354d1277782067a43ce609d`. The original 21 November baseline (`a40c01173df425aa94c445e7e221fd61f8e7fb34`) and intermediate dated sections below are **historical** and may be superseded. Always refresh [AGENTS.md](../AGENTS.md) and [AI agent playbook](AI_AGENT_PLAYBOOK.md) before substantial work.
 
 
-## Current verified capabilities at 7 December 2026
+## Current verified capabilities at 21 December 2026
 
 - **Implemented:** EPUB/ZIP genuine embedded-cover selection and same-commit `metadata.coverPath` when no stronger local sidecar or existing link exists ([PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71), issue #54 closed).
 - **Implemented:** Canonical source publication `Completed`, `Ongoing`, `Hiatus`, `Dropped` with verified aliases, preserving existing personal reading state ([PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70), issue #46 closed).
-- **Implemented, default preview:** `hf-fix-freewebnovel-titles.yml` checks the first three chapter title representations and audits the entire book if contaminated; applying title-only repairs requires private per-book backups and source revision guards ([PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74)). **No production novel scan or title repair was verified by this documentation audit.**
+- **Implemented, default preview:** `hf-fix-freewebnovel-titles.yml` checks the first three chapter title representations and audits the entire book if contaminated; applying title-only repairs requires private per-book backups and source revision guards ([PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74)). **Production-applied and follow-up screening verified on 20 December.** See the [operation record](FREEWEBNOVEL_CHAPTER_TITLES.md#production-evidence-20-december-2026).
 - **Live synthetic evidence, not production acceptance:** private HF three-novel/one-cover import [#45836547414](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45836547414); full-verified synthetic backup [#45436984800](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/45436984800); source/destination LFS lacking Xet hash fails closed for remote-first.
 - **Retired historical test infrastructure:** nine private synthetic datasets removed after provenance/content verification; temporary destructive one-shot Actions, helper scripts and tests removed. The inaccessible/absent `Taiyou-Readable-Folder-Test` was not removed.
 - **Not implemented:** automatic full-library restore, single-book restore/delete launchers (`08`, `09`), cross-repository end-to-end production import/Reader acceptance. Normal private backup, cloud import and inspection Actions remain active.
+
+## Production checkpoint, 20 December 2026
+
+On 20 December 2026, production preview [#50591490519](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50591490519) screened all 36 eligible FreeWebNovel novels and fully audited 28,393 chapter titles, identifying 28,347 corrections and zero blocked novels. Authorised apply [#50591698286](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50591698286) completed 36 repairs with 36 independently hash-verified private per-book backups, zero blocked novels and successful CI job conclusion. The read-only post-repair preview [#50593794946](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/actions/runs/50593794946) screened 36 novels, triggered zero and reported zero corrections/blocked novels. It audited zero full chapter sets because no opening-three-title trigger remained; this is not an independent exhaustive post-write audit or authenticated Reader acceptance. Counts are dated, not a live catalogue inventory.
+
+The Reader repository is now `AdityaSreevatsaK/Taiyous-Novel-Library` (same GitHub repository ID observed through the former name); no Controller data path or dependency contract changed by the rename. The current review used remote source and GitHub evidence, not a local working tree or direct authenticated HF/Reader access. Historical sidebar entries and run history are not active YAML; preserve useful evidence and inspect current retention/permissions before any deletion.
 
 ## Final acceptance-dataset cleanup, 7 December 2026
 
@@ -50,7 +56,7 @@ modified by this cleanup. The one-shot deletion workflows, helpers and
 single-use offline tests were retired in merged [PR #84](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/84), while the permanent backup/import/inspection workflows remain. See
 [the retirement inventory](HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md).
 
-## Verified FreeWebNovel chapter-title maintenance, 6 December 2026
+## Historical implementation checkpoint, 6 December 2026 (superseded for production execution)
 
 [PR #74](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/74)
 was merged as `185730ba6126d6d5c1c93a55af49b53100a07d28`.
@@ -87,7 +93,7 @@ dependency from a newly flagged vulnerable version to `4.3.3`.
 - Actions output remains count-only: no private novel titles, filenames,
   IDs, chapter text, archives or credentials are published to public CI.
 
-**Not performed:** no GitHub workflow dispatch against the actual
+**Not performed at the 6 December checkpoint (superseded by the 20 December production evidence above):** no GitHub workflow dispatch against the actual
 private production dataset, no production chapter-title preview,
 no production book repair and no live, authenticated reader acceptance.
 A green code CI run **does not prove** that the existing private
@@ -262,7 +268,7 @@ The most recent relevant merged changes, in reverse chronological order:
 
 Earlier milestone: the readable-folder migration completed on 14 November 2026 (89/89 folders, zero conflicts, independent read-only verification); its one-shot production Actions were retired. See [the historical verification record](POST_MIGRATION_VERIFICATION_2026-11-14.md).
 
-## Capability ledger (refreshed 7 December 2026)
+## Capability ledger (refreshed 21 December 2026)
 
 | Capability | State | Evidence / boundary |
 | --- | --- | --- |
@@ -279,7 +285,7 @@ Earlier milestone: the readable-folder migration completed on 14 November 2026 (
 | Canonical `Hiatus` / `Dropped` publication statuses and aliases | **Implemented; issue #46 closed** | Merged PR #70, metadata parser/validator tests; source publication and personal reading progress remain distinct |
 | Historical genre/source-field repair from old Retriever artifacts | **Implemented, specialised** | `genre_repair.py`, `hf-restore-genres.yml`; artifact retention and source evidence limit recovery |
 | Completed Novel-Retriever cloud import | **Implemented** | `cloud_import.py`, `hf-cloud-import.yml`; SHA-256 manifest, preview-first, explicit apply. Successful **synthetic** private import #45836547414, not a real production import |
-| FreeWebNovel suffix audit and private title-only correction | **Implemented; manual preview default** | `freewebnovel_titles.py`, `hf-fix-freewebnovel-titles.yml`, PR #74; no verified production scan/repair |
+| FreeWebNovel suffix audit and private title-only correction | **Production applied; follow-up screening verified** | `freewebnovel_titles.py`, `hf-fix-freewebnovel-titles.yml`, PR #74; see dated evidence in the maintenance guide |
 | Remote-first and full-verified private backup | **Implemented** | `remote_backup.py`, `actions.py`, `hf-private-backup.yml`; read-only readiness does not prove a future copy will succeed |
 | Read-only readiness and count-only private reports | **Implemented** | `cloud_readiness.py`, `hf-live-readiness.yml`, `hf-private-reports.yml` |
 | Full clear of the HF repository itself | **Removed / forbidden** | Repository deletion is not a supported feature. The remaining guarded local reset clears only the `data/` content tree after a verified local backup and typed confirmations |
@@ -288,7 +294,7 @@ Earlier milestone: the readable-folder migration completed on 14 November 2026 (
 | Automatic full restore | **Not implemented** | A private snapshot/receipt is not a restore implementation |
 | Concise, privacy-filtered command and Action summaries | **Implemented** | `console_summary.py`, `github_output.py`, `console_output.bat`, output tests |
 
-## Active GitHub Actions at 7 December 2026
+## Active GitHub Actions at 21 December 2026
 
 The repository tree and workflow inventory test confirm these **ten** active YAML files:
 
@@ -322,4 +328,4 @@ The owner reported a completed local cleanup of **700 owned inspection-cache fil
 
 ## Evidence and safety boundary
 
-The **7 December documentation review** inspected public repository source/tests, workflow inventory, CI, current PRs and issues, and already recorded historical private synthetic HF acceptance/cleanup evidence. It did **not** inspect current production HF catalogue contents, read a local working tree or perform any new production mutation. Current source and tests must be re-read before implementation decisions. The current source and tests must be re-read before any implementation decision.
+The **7 December documentation review** inspected public repository source/tests, workflow inventory, CI, current PRs and issues, and already recorded historical private synthetic HF acceptance/cleanup evidence. It did **not** inspect current production HF catalogue contents, read a local working tree or perform any new production mutation. Current source and tests must be re-read before implementation decisions.

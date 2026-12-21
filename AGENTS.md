@@ -24,7 +24,7 @@
 ## Mission and boundaries
 
 - **Owns:** prepared novel ZIP/EPUB ingestion, immutable IDs, catalogue reconciliation, covers, private metadata recovery, verified private snapshots, read-only inspection, safe cache cleanup and local Windows command UX.
-- **Does not own:** chapter acquisition/scraping (separate `RichardDaffern/Novel-Retriever`), Reader UX/OAuth/Cloudflare deployment (separate `Taiyous-Personal-Library`), or manga-specific data models.
+- **Does not own:** chapter acquisition/scraping (separate `RichardDaffern/Novel-Retriever`), Reader UX/OAuth/Cloudflare deployment (separate `Taiyous-Novel-Library`), or manga-specific data models.
 - **Production source:** `AdityaSreevatsaK/Taiyous-Novels`, a **private HF dataset**, not a public code repo or HF Space.
 - **Public code:** MIT-licensed repository, but private novels, covers, personal notes, catalogue exports, detailed reports and credentials must **never** be published.
 - **Current catalogue:** `data/library.json` with `{"version": 1, "books": [...]}`. Book IDs are immutable 24-character lowercase hex strings; the Reader may own additional metadata keys.
@@ -117,9 +117,13 @@ See the full [AI Agent Playbook](docs/AI_AGENT_PLAYBOOK.md) for investigative, i
 - The historical folder migration has already completed. Its one-shot Actions are retired; never re-run its apply steps merely for verification.
 - Bulk upload already extracts genuine validated EPUB/ZIP embedded covers when no matching local sidecar exists. Missing/ambiguous art is never guessed, and an existing linked cover is never silently replaced (merged [PR #71](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/71)).
 - The metadata repair/parser already supports canonical `Completed`, `Ongoing`, `Hiatus` and `Dropped` with verified aliases, independently from personal reading status (merged [PR #70](https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller/pull/70)).
-- Source title maintenance is explicit and manual: [FreeWebNovel title suffix correction](docs/FREEWEBNOVEL_CHAPTER_TITLES.md). The default preview is read-only; apply requires private independently verified per-book backups and source parent-revision checks.
+- Source title maintenance is explicit and manual: [FreeWebNovel title suffix correction](docs/FREEWEBNOVEL_CHAPTER_TITLES.md). The default preview is read-only; apply requires private independently verified per-book backups and source parent-revision checks. The 20 December production repair and post-repair screening are verified in the linked guide; exhaustive independent re-audit and Reader acceptance are not.
 - Live synthetic tests proved private full-verified backup and a three-novel cloud import, **not** production backup/import or Reader visibility. One-off synthetic datasets and temporary deletion Actions were retired after 9 byte/provenance-verified dataset removals (7 December 2026). The inaccessible/absent `Taiyou-Readable-Folder-Test` was not removed. See [the dated cleanup record](docs/HF_DISPOSABLE_DATASET_RETIREMENT_2026-12-06.md).
 - A synthetic/CI test pass is not a real production HF write validation, and a code merge is not a live dataset update.
+
+## Standing coordination responsibility
+
+After every material project change, reconcile the authorised private engineering coordination registry, project passport and relevant dependency/contract pointers before closing the task. Record the observed source ref, exact PR/CI or operational evidence, status, risks, compatibility and next action; use a separate reviewed coordination PR and its own CI. Read its current rules and preserve concurrent agents' records. If access or validation is unavailable, report the blocker and pending work, never claim synchronisation. Routine generated updates alone do not require a curated change. Keep private coordination links, policy, credentials and sensitive evidence out of this public repository. No extra privileges, background polling or production HF operations are implied.
 
 ## Privacy and documentation upkeep
 
