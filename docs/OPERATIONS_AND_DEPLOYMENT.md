@@ -1,6 +1,6 @@
 # Operations, deployment and verification
 
-**Reviewed as of 7 December 2026.** The controller is a Python/Windows tool with optional GitHub Actions runners, **not** an always-running deployed service. The separately hosted Reader has its own Cloudflare deployment and is not deployed from this repository.
+**Reviewed as of 21 December 2026.** The controller is a Python/Windows tool with optional GitHub Actions runners, **not** an always-running deployed service. The separately hosted Reader has its own Cloudflare deployment and is not deployed from this repository.
 
 ## Runtime environments
 
@@ -45,6 +45,8 @@ Open the repository **Actions** tab and choose the supported manual workflow on 
 See [GitHub Actions guide](GITHUB_ACTIONS.md) for exact workflow input names. **No active GitHub Action may delete the HF repository or clear production data.** The repository-delete operation is forbidden; the remaining local reset clears only the `data/` content tree after a complete verified local backup and typed confirmations. One-shot readable-folder migration and 104-cover recovery workflows have been retired. A similarly named historical YAML path in older docs is **not** an executable option.
 
 The active workflow inventory is tested by `tests/test_github_workflow_cleanup.py`. Any HF workflow that can read or write private data must be restricted to the exact repository and `master` ref, use least-privilege permissions, share the controller concurrency group, and avoid public artifacts containing private records. Re-check the actual YAML before every dispatch because workflow names and guards can change.
+
+For current cost controls, PR-only CI supersession, evidence retention and owner-only cache/settings checks, see [Actions housekeeping](GITHUB_ACTIONS.md#actions-housekeeping-and-retention). No routine public artefact uploads or persistent CI caches.
 
 ### Secrets and least privilege
 

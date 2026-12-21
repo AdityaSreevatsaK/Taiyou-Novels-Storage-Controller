@@ -6,6 +6,8 @@ versioned releases.
 
 ## Unreleased
 
+- Actions housekeeping: PR-only supersession, shallow exact-SHA release checkout, no-upload/no-cache regression guards and standing zero-cost/retention policy; ten workflows retained, no HF changes.
+
 - 21 December documentation refresh: record verified production title repairs, Reader repository rename, retained workflow boundaries and standing coordination responsibility; no runtime or release version changes.
 
 ### December 2026 documentation and workflow verification
